@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. P. C. Vengaiah</title>
+<meta name="claude:search" content="A cinematic, interactive research portfolio of a food engineer who works on the Palmyrah palm. It plays like a film in six chapters, with a play button, a chapter scrubber and glowing points on moving photographs that open papers, products, awards and links. Visitors can also click parts of a botanical palm drawing, filter publications, see presentation venues on a map and use a fan-shaped section menu. Forest green, sage, sand, ivory and copper, set in Cormorant Garamond, Playfair Display, Inter and IBM Plex Mono.">
+<meta name="description" content="Dr. P. C. Vengaiah, Senior Scientist (Food Science & Technology), ICAR-AICRP on Plantation Crops, Dr. YSR Horticultural University. Post-harvest technology of the Palmyrah palm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--forest:#183D32;--sage:#496B52;--sand:#D7D0B9;--ivory:#F4F0E6;--copper:#B17C48;--bg:light-dark(#F4F0E6,#0d1f18);--ink:light-dark(#16261f,#ECE6D6);--muted:light-dark(#496B52,#a9b8a6);--card:light-dark(#fbf8f1,#14302a);--line:light-dark(#d7d0b9,#2a4a3e);--cu:light-dark(#8f6034,#cf9a63);--serif:"Cormorant Garamond",Georgia,serif;--disp:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.05}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.mono{font-family:var(--mono);font-size:13px}
+.lede{max-width:64ch;color:var(--muted);font-size:17px;margin:12px 0 0}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px;transition:background .25s,color .25s}
+.chip[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fff}
+.note{font:13px var(--mono);color:var(--muted);margin-top:12px}
+h2.sec{font:600 clamp(32px,4.4vw,48px)/1.05 var(--disp)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---------- film stage ---------- */
+.scene{position:relative}
+.stage{position:relative;min-height:100svh;overflow:hidden;background:#0f241c;color:#F4F0E6;display:flex;align-items:flex-end;isolation:isolate}
+.stage>img.kb{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;z-index:-2;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2.5%,-2%)}}
+.stage .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f241cd0 0%,#0f241c80 42%,#0f241c00 72%),linear-gradient(180deg,#0f241c99 0%,#0f241c22 30%,#0f241c40 60%,#0f241cf2 100%)}
+@media(max-width:700px){.stage .shade{background:linear-gradient(180deg,#0f241c88 0%,#0f241c55 30%,#0f241ce0 62%,#0f241cf5 100%)}}
+.cap{padding:90px max(5vw,16px) clamp(120px,16vh,170px);max-width:1240px;width:100%;margin:auto}
+.cap .ch{font:500 14px var(--mono);color:#e6c9a6}
+.cap h2{font:600 clamp(44px,7.5vw,96px)/.98 var(--serif);margin-top:10px;max-width:16ch}
+.cap p{max-width:56ch;font-size:clamp(16px,1.6vw,19px);color:#e7e1cf;margin:14px 0 0}
+.cap .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.cap .w>span{display:inline-block;transform:translateY(0)}
+.live .cap .w>span{animation:rise 1.1s cubic-bezier(.2,.8,.1,1) both;animation-delay:calc(var(--i)*.07s)}
+@keyframes rise{from{transform:translateY(105%)}}
+.credit{position:absolute;right:max(5vw,16px);bottom:96px;font:12px var(--mono);color:#ffffffa0}
+/* hotspots */
+.hs{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;padding:0;z-index:3}
+.hs::before{content:"";position:absolute;inset:13px;border-radius:50%;background:#F4F0E6;box-shadow:0 0 0 3px #B17C48}
+.hs::after{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #F4F0E6;animation:hp 2.2s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes hp{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.hs span{position:absolute;left:50%;top:-8px;transform:translate(-50%,-100%);white-space:nowrap;font:500 13px var(--mono);background:#0f241ccc;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.hs:hover span,.hs:focus-visible span,.hs.on span{opacity:1}
+.hs.on::before{background:#B17C48;box-shadow:0 0 0 3px #F4F0E6}
+.live .hs{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.8s + var(--n)*.25s)}
+@keyframes pop{from{transform:scale(0)}}
+#dos{position:fixed;z-index:60;width:min(380px,calc(100vw - 24px));background:#F4F0E6;color:#16261f;border-radius:18px;padding:22px 22px 18px;box-shadow:0 30px 70px #0007;opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:opacity .3s,transform .3s}
+#dos.show{opacity:1;transform:none;pointer-events:auto}
+#dos h3{font:600 26px/1.1 var(--serif);padding-right:30px}
+#dos p{margin:8px 0 0;font-size:15px;color:#33463c}
+#dos .mono{color:#8f6034}
+#dos .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:#e9e3d2;font-size:20px;line-height:1}
+#dos .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#dos .lk a{font:500 14px var(--sans);color:#fff;background:#183D32;padding:9px 14px;border-radius:999px;text-decoration:none}
+#dos .lk a:hover{background:#B17C48}
+@media(max-width:700px){.hs{top:calc(4% + var(--y)*.2)}}
+@media(max-width:600px){#dos{left:12px!important;right:12px;top:auto!important;bottom:84px}}
+</style>
+
+<style>
+/* ---------- player ---------- */
+#player{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#0f241ce8;color:#F4F0E6;border:1px solid #ffffff22;border-radius:999px;padding:6px 16px 6px 6px;width:min(760px,calc(100vw - 24px));box-shadow:0 12px 40px #0006}
+#play{width:48px;height:48px;border-radius:50%;border:0;background:#B17C48;color:#fff;display:grid;place-items:center;flex:none}
+#segs{display:flex;gap:4px;flex:1}
+#segs button{flex:1;height:44px;border:0;background:none;padding:0;position:relative}
+#segs button i{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#ffffff30;overflow:hidden}
+#segs button i b{position:absolute;inset:0;width:var(--p,0%);background:#D7D0B9}
+#segs button.cur i b{background:#B17C48}
+#segs button:hover i{background:#ffffff55}
+#segs button span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;font:500 12px var(--mono);background:#0f241c;padding:4px 8px;border-radius:6px;opacity:0;transition:.2s;pointer-events:none}
+#segs button:hover span,#segs button:focus-visible span{opacity:1}
+#plab{font:500 13px var(--mono);white-space:nowrap;flex:none;min-width:0}
+@media(max-width:600px){#plab{display:none}}
+/* fan nav */
+#fanbtn{position:fixed;left:14px;top:14px;z-index:55;height:52px;padding:0 18px 0 10px;border-radius:999px;border:1px solid #ffffff2a;background:#0f241ce8;color:#F4F0E6;display:flex;align-items:center;gap:8px;font-weight:500;box-shadow:0 8px 30px #0005}
+#fanbtn svg{transition:transform .5s}
+#fanbtn:hover svg{transform:rotate(-12deg) scale(1.1)}
+#brand{position:fixed;right:14px;top:14px;z-index:55;font:600 20px var(--serif);color:#F4F0E6;background:#0f241ce8;border-radius:999px;padding:12px 18px;border:1px solid #ffffff2a;text-decoration:none}
+@media(max-width:600px){#brand{display:none}}
+#fan{position:fixed;inset:0;z-index:70;background:#0f241cf5;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#fan.open{opacity:1;visibility:visible}
+#fan svg{width:min(900px,96vw);height:auto;overflow:visible}
+.blade{cursor:pointer;transform-origin:450px 470px;transform:rotate(var(--r0)) scale(.15);transition:transform .8s cubic-bezier(.3,1.25,.4,1);transition-delay:calc(var(--n)*.06s)}
+#fan.open .blade{transform:rotate(0) scale(1)}
+.blade .bl{fill:#496B52;stroke:#183D32;stroke-width:1.5;transition:fill .3s}
+.blade .pl{stroke:#183D32;stroke-width:1;opacity:.5;fill:none}
+.blade text{fill:#F4F0E6;font:600 22px "Cormorant Garamond",Georgia,serif;pointer-events:none}
+.blade text.s{font:500 12px "IBM Plex Mono",monospace;fill:#e6dcc4}
+.blade:hover .bl,.blade:focus .bl{fill:#B17C48}
+.blade:focus{outline:none}
+#fan .hub{cursor:pointer}
+#fan .hub circle{fill:#F4F0E6;transition:fill .3s}
+#fan .hub:hover circle,#fan .hub:focus circle{fill:#B17C48}
+#fan .close{position:absolute;right:16px;top:16px;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;font-size:24px}
+#fan p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#c9c3ae;font:13px var(--mono)}
+</style>
+<button id="fanbtn" aria-haspopup="dialog" aria-controls="fan"><svg width="30" height="26" viewBox="0 0 30 26"><path d="M15 25V12M15 12C9 4 4 5 1 9M15 12C11 3 8 1 5 0M15 12C15 3 17 1 20 0M15 12C21 4 26 5 29 9M15 12c6 0 11 2 13 5M15 12C9 12 4 14 2 17" stroke="#D7D0B9" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Sections</button>
+<a id="brand" href="#ch0">Dr. P. C. Vengaiah</a>
+<div id="fan" role="dialog" aria-modal="true" aria-label="Sections"><button class="close" aria-label="Close sections">×</button><svg id="fansvg" viewBox="0 0 900 520"></svg><p>Each blade of the palm leaf opens a chapter</p></div>
+
+<div id="player" role="group" aria-label="Story player">
+<button id="play" aria-label="Play the story"><svg id="pic" width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg></button>
+<div id="segs"></div>
+<span id="plab">Opening</span>
+</div>
+<div id="dos" role="dialog" aria-live="polite"></div>
+
+<!-- ============ CH 0 OPENING ============ -->
+<style>
+#ch0 .cap h2{max-width:12ch}
+#ch0 .role{font:italic 500 clamp(22px,2.6vw,30px) var(--serif);color:#e6dcc4;margin-top:12px}
+.metrics{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,44px);margin-top:26px}
+.metrics b{display:block;font:600 clamp(36px,4.6vw,56px)/1 var(--serif);color:#fff}
+.metrics span{font-size:14px;color:#d7d0b9}
+.begin{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 24px;border-radius:999px;background:#B17C48;color:#fff;border:0;font-weight:500}
+#pollen{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+<section class="scene" id="ch0" data-title="Opening">
+<div class="stage">
+<img class="kb" src="img/hero-lake.webp" alt="Palmyra palms standing in a lake below a green hill" fetchpriority="high">
+<div class="shade"></div><canvas id="pollen"></canvas>
+<div class="cap">
+<p class="ch">Post-harvest technology of the Palmyrah palm</p>
+<h2 class="split">Dr. P. C. Vengaiah</h2>
+<p class="role">Senior Scientist, Food Science &amp; Technology</p>
+<p>ICAR All India Coordinated Research Project on Plantation Crops, Horticultural Research Station, Pandirimamidi, Dr. Y. S. R. Horticultural University, Andhra Pradesh. He turns the palmyrah's sap, fruit and tuber into foods people can buy.</p>
+<div class="metrics" id="metrics"></div>
+<button class="begin" id="begin"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="currentColor"/></svg>Play the story</button>
+</div>
+<button class="hs" style="--x:70%;--y:20%;--n:0" data-k="who"><span>Who he is</span></button>
+<button class="hs" style="--x:88%;--y:34%;--n:1;--d:.6s" data-k="scholar"><span>Citations</span></button>
+<button class="hs" style="--x:80%;--y:64%;--n:2;--d:1.2s" data-k="base"><span>Where he works</span></button>
+<span class="credit">Photo: Pexels</span>
+</div>
+</section>
+
+<!-- ============ CH 1 RESEARCH ============ -->
+<style>
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:30px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .3s}
+.prod .pic{height:150px;position:relative;overflow:hidden;background:#183D32;display:grid;place-items:center}
+.prod .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.prod:hover .pic img{transform:scale(1.12)}
+.prod .pic svg{width:96px;height:96px}
+.prod .pic svg .fl{animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.prod .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font:600 22px/1.15 var(--serif)}
+.prod .mono{color:var(--cu)}
+.prod p{margin:0;font-size:14px;color:var(--muted)}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.pat{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.pat h3{font:600 24px/1.15 var(--serif);margin-top:6px}
+.pat p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.big{font:600 clamp(40px,5vw,60px)/1 var(--serif);color:var(--copper)}
+/* explorer */
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
+.plate{background:#F4F0E6;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px #0003;border:1px solid var(--line)}
+#palm{width:100%;height:auto;display:block}
+#zoom{transition:transform 1s cubic-bezier(.3,.7,.1,1);transform-origin:0 0}
+.part{cursor:pointer;transition:opacity .5s}
+.dim .part:not(.on){opacity:.28}
+.lbl text{font:500 13px var(--mono);fill:#183D32}
+.lbl line{stroke:#183D32;stroke-width:.8;stroke-dasharray:4 3}
+.lbl circle{fill:#B17C48}
+.lbl.on text{fill:#8f6034;font-weight:600}.lbl.on line{stroke:#B17C48;stroke-dasharray:none}
+.leaf{transform-origin:0 0;animation:lf 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes lf{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+.on .leaf{animation-duration:1.4s}
+.fr{transform-box:fill-box;transform-origin:50% 0;animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{50%{transform:translateY(3px) rotate(3deg)}}
+.on .fr{animation-duration:1.1s}
+.drop{animation:dp 2.6s cubic-bezier(.5,0,1,1) infinite;animation-delay:var(--d)}
+@keyframes dp{0%{transform:translateY(0);opacity:0}10%,85%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.on .drop{animation-duration:1s}
+#sapfill{transition:transform 2s;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.25)}
+.on #sapfill{transform:scaleY(1)}
+.on .root{stroke-dasharray:6 8;animation:rt 2.4s linear infinite;stroke:#B17C48}
+@keyframes rt{to{stroke-dashoffset:-64}}
+.sprout{transform-box:fill-box;transform-origin:50% 100%}
+.on .sprout{animation:gr 1.6s ease-in-out infinite alternate}
+@keyframes gr{from{transform:scaleY(.85)}to{transform:scaleY(1.12)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);min-height:520px}
+.panel h3{font:600 clamp(32px,4vw,46px)/1 var(--serif)}
+.panel .sub{font:italic 500 20px var(--serif);color:var(--cu);margin:6px 0 0}
+.panel .bn{color:var(--muted);margin:12px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 4px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;min-height:44px;padding:0 12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--copper)}
+.tabs sup{font:500 11px var(--mono);color:var(--cu);margin-left:3px}
+.items{list-style:none;margin:0;padding:0}
+.items li{padding:14px 0;border-bottom:1px solid var(--line);animation:in .5s both;animation-delay:calc(var(--i)*60ms)}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.items b{display:block;font-weight:500}
+.items a{color:var(--cu);font-size:14px}
+.items .mono{color:var(--cu)}
+.pbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+@media(max-width:880px){.xp{grid-template-columns:1fr}.panel{min-height:0}}
+</style>
+<section class="scene" id="ch1" data-title="Research &amp; Innovation">
+<div class="stage">
+<img class="kb" src="img/jaggery-pour.webp" alt="Hot syrup poured from a ladle beside an open boiling pan" loading="lazy">
+<div class="shade"></div>
+<div class="cap"><p class="ch">Chapter 1</p><h2 class="split">Research &amp; innovation</h2><p>Ten process technologies, two patents filed and a ₹2.06 crore pilot plant. Each one starts as sap, fruit or tuber from the palm.</p></div>
+<button class="hs" style="--x:45%;--y:72%;--n:0" data-k="jaggery"><span>Jaggery &amp; jaggery powder</span></button>
+<button class="hs" style="--x:20%;--y:82%;--n:1;--d:.5s" data-k="neera"><span>Sap and neera</span></button>
+<button class="hs" style="--x:62%;--y:22%;--n:2;--d:1s" data-k="rkvy"><span>Pilot plant</span></button>
+<span class="credit">Photo: Pexels, illustrative</span>
+</div>
+<div class="band"><div class="wrap">
+<h2 class="sec">The palm is the index</h2>
+<p class="lede">Choose a part of the palm to see the technologies and papers that come from it. Papers are linked to a part by the words in their titles.</p>
+<div class="pbtn" id="pbtns" role="group" aria-label="Palm parts"></div>
+<div class="xp"><div class="plate"><svg id="palm" viewBox="0 0 420 640" role="img" aria-label="Botanical plate of a Palmyrah palm with clickable leaves, fruit, sap, trunk, roots and seed tuber"></svg></div><div class="panel" id="panel" aria-live="polite"></div></div>
+
+<h2 class="sec" style="margin-top:72px">End products</h2>
+<p class="lede">The ten process technologies listed in his biodata, shown as the products they make.</p>
+<div class="prods" id="prods"></div>
+<p class="note">Two photos are stock images for illustration; the rest are drawings. Real product photos can replace any of them.</p>
+
+<div class="pats" id="pats"></div>
+</div></div>
+</section>
+
+<!-- ============ CH 2 PUBLICATIONS ============ -->
+<style>
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,56px);margin-top:30px}
+.pf aside{position:sticky;top:84px;align-self:start}
+.hist{display:flex;align-items:end;gap:3px;height:140px;border-bottom:1px solid var(--line)}
+.hist button{flex:1;border:0;padding:0;background:var(--sage);border-radius:4px 4px 0 0;min-height:3px;height:0;transition:height 1s cubic-bezier(.2,.8,.1,1)}
+.hist button[aria-pressed=true]{background:var(--copper)}
+.hy{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);margin-top:6px}
+#q{width:100%;min-height:48px;font:16px var(--sans);padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:18px}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fl .chip{min-height:40px;font-size:14px;padding:0 14px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.plist .mono{color:var(--cu);padding-top:3px}
+.plist a.t{font:600 20px/1.25 var(--serif);text-decoration:none;color:var(--ink);background:linear-gradient(var(--copper),var(--copper)) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.plist a.t:hover{background-size:100% 1px}
+.plist a.t::after{content:" ↗";font-family:var(--sans);font-size:14px;color:var(--cu)}
+.plist p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.plist .cit{font:500 12px var(--mono);background:light-dark(#e9e3d2,#1d3d33);padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.count{font:13px var(--mono);color:var(--muted);margin-top:14px}
+.more{margin-top:18px}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.tot div{border-top:2px solid var(--copper);padding-top:8px}
+.tot b{display:block;font:600 34px/1 var(--serif)}
+.tot span{font-size:13px;color:var(--muted)}
+@media(max-width:820px){.pf{grid-template-columns:1fr}.pf aside{position:static}}
+</style>
+<section class="scene" id="ch2" data-title="Publications">
+<div class="stage">
+<img class="kb" src="img/fruit-market.webp" alt="A seller cutting open palmyra fruits beside a heap of fruit" loading="lazy">
+<div class="shade"></div>
+<div class="cap"><p class="ch">Chapter 2</p><h2 class="split">Publications</h2><p>Journal papers, book chapters and conference papers, from the fruit's physics to the sap's chemistry. Each title links to the article.</p></div>
+<button class="hs" style="--x:56%;--y:84%;--n:0" data-k="p_extractor"><span>Pulp extractor</span></button>
+<button class="hs" style="--x:83%;--y:52%;--n:1;--d:.5s" data-k="p_value"><span>Most-cited palm paper</span></button>
+<button class="hs" style="--x:72%;--y:30%;--n:2;--d:1s" data-k="p_review"><span>Fruit as healthy food</span></button>
+<span class="credit">Photo: Pexels</span>
+</div>
+<div class="band"><div class="wrap">
+<div class="pf">
+<aside>
+<div class="hist" id="hist" role="group" aria-label="Publications per year"></div><div class="hy" id="hy"></div>
+<input id="q" type="search" placeholder="Search titles or journals" aria-label="Search publications">
+<div class="fl" id="ft"></div>
+<div class="tot"><div><b>814</b><span>citations</span></div><div><b>12</b><span>h-index</span></div><div><b>15</b><span>i10-index</span></div></div>
+<p class="note">Citations from Google Scholar, December 2026.</p>
+</aside>
+<div><ul class="plist" id="plist"></ul><p class="count" id="pc"></p><button class="chip more" id="pmore">Show all</button></div>
+</div>
+</div></div>
+</section>
+
+<!-- ============ CH 3 JOURNEY ============ -->
+<style>
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);margin-top:30px}
+.edu{display:flex;flex-direction:column;gap:14px}
+.edu article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.edu h3{font:600 23px/1.15 var(--serif);margin-top:4px}
+.edu p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.edu .mono{color:var(--cu)}
+.tl{position:relative;padding-left:46px}
+.tl::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:18px;border-radius:9px;background:repeating-linear-gradient(180deg,#496B52 0 20px,#3a5844 20px 23px)}
+.tl .fill{position:absolute;left:14px;top:0;width:18px;border-radius:9px;height:var(--h,0%);background:repeating-linear-gradient(180deg,#B17C48 0 20px,#8d5f33 20px 23px)}
+.ms{position:relative;padding:4px 0 26px}
+.ms::before{content:"";position:absolute;left:-38px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--sage);transition:.4s}
+.ms.act::before{background:var(--copper);border-color:var(--copper);transform:scale(1.4)}
+.ms .yr{font:600 32px/1 var(--serif);color:var(--muted);transition:color .4s}
+.ms.act .yr{color:var(--copper)}
+.ms h3{font:600 19px/1.3 var(--disp);margin-top:4px}
+.ms p{margin:4px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:820px){.jgrid{grid-template-columns:1fr}}
+</style>
+<section class="scene" id="ch3" data-title="Academic Journey">
+<div class="stage">
+<img class="kb" src="img/palm-tall.webp" alt="A single tall palmyra palm against a blue sky" loading="lazy">
+<div class="shade"></div>
+<div class="cap"><p class="ch">Chapter 3</p><h2 class="split">Academic journey</h2><p>From soil and water studies in 2001 to the palmyrah, climbing the trunk one milestone at a time.</p></div>
+<button class="hs" style="--x:57%;--y:82%;--n:0" data-k="j_phd"><span>Doctoral research</span></button>
+<button class="hs" style="--x:56%;--y:66%;--n:1;--d:.5s" data-k="j_ce"><span>Chartered Engineer</span></button>
+<button class="hs" style="--x:51%;--y:20%;--n:2;--d:1s" data-k="j_now"><span>Today</span></button>
+<span class="credit">Photo: Pexels</span>
+</div>
+<div class="band"><div class="wrap">
+<h2 class="sec">Education, positions and experience</h2>
+<div class="jgrid">
+<div class="edu" id="edu"></div>
+<div class="tl" id="tl"><div class="fill" id="tfill"></div></div>
+</div>
+</div></div>
+</section>
+
+<!-- ============ CH 4 GLOBAL ============ -->
+<style>
+#ch4 .stage{background:#0f241c;align-items:stretch;flex-direction:column}
+.mapwrap{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;max-width:1240px;width:100%;margin:auto;padding:90px max(5vw,16px) 110px}
+.mapwrap .cap{padding:0}
+#map{width:100%;height:auto;display:block;max-height:72svh}
+#map .land{fill:#2b5244;stroke:#2b5244;stroke-width:1}
+.pin{cursor:pointer}
+.pin .pu{fill:none;stroke:#B17C48;transform-box:fill-box;transform-origin:center;animation:hp 2.6s ease-out infinite}
+.pin .core{stroke:#F4F0E6;stroke-width:1.4}
+.pin:hover .core,.pin.on .core{fill:#F4F0E6}
+.arc{fill:none;stroke:#B17C48;stroke-width:1;opacity:.6;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.live .arc{animation:arc 2s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d)}
+@keyframes arc{to{stroke-dashoffset:0}}
+.mlab{font:500 11px var(--mono);fill:#d7d0b9;pointer-events:none}
+.mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.mt .chip{border-color:#ffffff33;color:#F4F0E6}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:14px;color:#d7d0b9}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr;padding-top:80px}}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:26px}
+.gl article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gl h3{font:600 24px/1.15 var(--serif);margin-top:6px}
+.gl p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.gl .mono{color:var(--cu)}
+</style>
+<section class="scene" id="ch4" data-title="Global Engagement">
+<div class="stage">
+<div class="mapwrap">
+<div class="cap"><p class="ch">Chapter 4</p><h2 class="split">Global engagement</h2><p>A lecture in Colombo on the future of the palmyrah industry, and talks at research meetings across India. Every pin is a documented visit; tap one.</p>
+<div class="mt" id="mt"></div>
+<div class="legend" id="legend"></div></div>
+<svg id="map" viewBox="0 0 520 470" role="img" aria-label="Schematic map of India and Sri Lanka with presentation venues"></svg>
+</div>
+</div>
+<div class="band"><div class="wrap">
+<h2 class="sec">Visits, collaborations and outreach</h2>
+<div class="gl" id="gl"></div>
+<p class="note">The map is a schematic for locating venues. It does not show political boundaries and is not to scale.</p>
+</div></div>
+</section>
+
+<!-- ============ CH 5 RECOGNITION ============ -->
+<style>
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px;margin-top:36px}
+.aw article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 22px 20px;position:relative;transform:rotate(var(--r));transition:transform .45s cubic-bezier(.3,1.4,.5,1),box-shadow .45s}
+.aw article:hover{transform:rotate(0) translateY(-8px) scale(1.02);box-shadow:0 22px 40px #0002}
+.aw article::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:light-dark(#d7d0b9d0,#496B52d0);transform:rotate(-3deg)}
+.aw .mono{color:var(--cu)}
+.aw h3{font:600 23px/1.15 var(--serif);margin:8px 0 6px}
+.aw p{margin:0;color:var(--muted);font-size:14px}
+</style>
+<section class="scene" id="ch5" data-title="Recognition">
+<div class="stage">
+<img class="kb" src="img/crown-gold.webp" alt="The golden crown of a palmyra palm" loading="lazy">
+<div class="shade"></div>
+<div class="cap"><p class="ch">Chapter 5</p><h2 class="split">Recognition</h2><p>Fellowships, a university gold medal and best-paper awards, earned mostly for work in the tribal agency areas of Andhra Pradesh.</p></div>
+<button class="hs" style="--x:55%;--y:18%;--n:0" data-k="a_gold"><span>University gold medal</span></button>
+<button class="hs" style="--x:72%;--y:36%;--n:1;--d:.5s" data-k="a_apas"><span>Fellow, AP Academy of Sciences</span></button>
+<button class="hs" style="--x:64%;--y:56%;--n:2;--d:1s" data-k="a_ie"><span>Fellow, Institution of Engineers</span></button>
+<span class="credit">Photo: Pexels</span>
+</div>
+<div class="band"><div class="wrap"><h2 class="sec">Awards, honours and achievements</h2><div class="aw" id="aw"></div></div></div>
+</section>
+
+<!-- ============ CH 6 NETWORK ============ -->
+<style>
+.nw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
+#orbit{width:100%;max-width:580px;height:auto;display:block;margin:auto}
+#orbit .rg{fill:none;stroke:var(--line);stroke-dasharray:3 5}
+.nd{cursor:pointer}
+.nd text{font:500 10.5px var(--mono);fill:var(--ink);pointer-events:none}
+.ndet{border-left:2px solid var(--copper);padding-left:20px;min-height:150px}
+.ndet h3{font:600 30px/1.1 var(--serif);margin-top:4px}
+.ndet p{color:var(--muted)}
+.nl{list-style:none;padding:0;margin:26px 0 0;columns:2 220px;column-gap:24px}
+.nl li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.nl .mono{color:var(--cu)}
+@media(max-width:820px){.nw{grid-template-columns:1fr}}
+</style>
+<section class="scene" id="ch6" data-title="Professional Network">
+<div class="stage">
+<img class="kb" src="img/weaver-nests.webp" alt="Weaver bird nests hanging from a palmyra palm, with birds in flight" loading="lazy">
+<div class="shade"></div>
+<div class="cap"><p class="ch">Chapter 6</p><h2 class="split">Professional network</h2><p>Like the weaver birds' nests on a palmyra, his work hangs on a wide web of societies, boards and colleagues.</p></div>
+<button class="hs" style="--x:60%;--y:20%;--n:0" data-k="n_iei"><span>Institution of Engineers</span></button>
+<button class="hs" style="--x:76%;--y:58%;--n:1;--d:.5s" data-k="n_resource"><span>Resource person</span></button>
+<button class="hs" style="--x:88%;--y:32%;--n:2;--d:1s" data-k="n_expert"><span>Expert committees</span></button>
+<span class="credit">Photo: Pexels</span>
+</div>
+<div class="band"><div class="wrap">
+<h2 class="sec">Memberships, certifications and bodies</h2>
+<div class="nw"><svg id="orbit" viewBox="0 0 580 580" role="img" aria-label="Orbit diagram of professional bodies"></svg>
+<div><div class="ndet" id="ndet" aria-live="polite"></div><ul class="nl" id="nl"></ul></div></div>
+</div></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+#contact .stage{align-items:center}
+#contact .cap{padding-block:110px 130px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:30px;max-width:980px}
+.links a,.links button{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:16px;background:#F4F0E612;border:1px solid #ffffff26;color:#F4F0E6;text-decoration:none;text-align:left;transition:background .3s,transform .3s}
+.links a:hover,.links button:hover{background:#B17C48;transform:translateY(-4px)}
+.links svg{flex:none}
+.links b{display:block;font-weight:600}
+.links small{display:block;font:13px var(--mono);color:#e6dcc4;overflow-wrap:anywhere}
+footer{background:#0b1d16;color:#a9a38e;padding:24px max(5vw,16px) 100px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px}
+</style>
+<section class="scene" id="contact" data-title="Contact">
+<div class="stage">
+<img class="kb" src="img/crown-grey.webp" alt="A palmyra crown against a pale sky" loading="lazy">
+<div class="shade" style="background:#0f241cd0"></div>
+<div class="cap"><p class="ch">How to contact me</p><h2 class="split">Let's talk palmyrah</h2><p>For collaborations, training on palmyrah and neera products, or technology transfer.</p>
+<div class="links">
+<a href="mailto:ven.aphu@gmail.com"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Email</b><small>ven.aphu@gmail.com</small></span></a>
+<button id="copy"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><span><b id="copyt">Copy email</b><small>ven.aphu@gmail.com</small></span></button>
+<a href="https://www.linkedin.com/in/drpcv/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.4V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg><span><b>LinkedIn</b><small>linkedin.com/in/drpcv</small></span></a>
+<a href="https://scholar.google.com/citations?user=2IROVR0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg><span><b>Google Scholar</b><small>814 citations · h-index 12</small></span></a>
+<a href="https://www.instagram.com/pcvengaiah/" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><small>@pcvengaiah</small></span></a>
+<a href="https://www.facebook.com/vengaiah.pc" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3h2v11h4V11h2.7l.3-3z"/></svg><span><b>Facebook</b><small>vengaiah.pc</small></span></a>
+<a href="https://orcid.org/0000-0002-8058-0898" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10v7M9 7v.5M12 10v7h2a3.5 3.5 0 000-7z"/></svg><span><b>ORCID</b><small>0000-0002-8058-0898</small></span></a>
+<a href="https://www.researchgate.net/profile/Dr-P-C-Vengaiah" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 17V8h3a2.5 2.5 0 010 5H8m3 0l3 4"/></svg><span><b>ResearchGate</b><small>Dr-P-C-Vengaiah</small></span></a>
+</div>
+</div>
+</div>
+</section>
+<footer><span>Dr. P. C. Vengaiah · Horticultural Research Station, Pandirimamidi 533288, Andhra Pradesh</span><span>Photographs: Pexels (free licence)</span></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const SCH='https://scholar.google.com/citations?view_op=view_citation&hl=en&user=2IROVR0AAAAJ&citation_for_view=2IROVR0AAAAJ:';
+const SQ=t=>'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+t+'" Vengaiah');
+const link=p=>p.s?SCH+p.s:p.doi?'https://doi.org/'+p.doi:SQ(p.t);
+
+/* ================= DATA (from biodata + Google Scholar) ================= */
+const PUBS=[
+// international journals
+{y:2025,ty:'Journal',t:'Morpho-phenological diversity and performance of Palmyrah (Borassus flabellifer L.) accessions',v:'Electronic Journal of Plant Breeding 16(4): 463–469',s:'Tiz5es2fbqcC'},
+{y:2023,ty:'Journal',t:'Development and evaluation of palmyrah (Borassus flabellifer L.) fruit pulp extractor',v:'CIGR Journal 25(4): 186–195',s:'_xSYboBqXhAC',c:2},
+{y:2023,ty:'Journal',t:'Response surface methodology for optimisation of puffing process from processing selected paddy hybrid',v:'Asian J. Microbiology, Biotech. & Env. Sci. 25(1): 112–120',s:'pyW8ca7W8N0C'},
+{y:2022,ty:'Journal',t:'Utilisation of fishtail palm (Caryota urens L.) in tribal area of Andhra Pradesh: present status and scope',v:'Journal of Scientific Research and Reports 28(12): 98–103',s:'cFHS6HbyZ2cC',c:1},
+{y:2021,ty:'Journal',t:'Palmyrah fruit (Borassus flabellifer L.): source of immunity and healthy food: a review',v:'The Pharma Innovation Journal 10(11): 1920–1925',s:'M05iB0D1s5AC',c:26},
+{y:2021,ty:'Journal',t:'Some physical properties of Palmyrah palm (Borassus flabellifer L.) fruits',v:'Current Journal of Applied Science and Technology 40(24): 18–25',s:'lSLTfruPkqcC',c:11},
+{y:2019,ty:'Journal',t:'Physico-chemical and functional characteristics of palmyrah (Borassus flabellifer L.) spongy haustorium flour',v:'Advances in Nutrition and Food Science, ANAFS-124',s:'L8Ckcad2t8MC',c:23},
+{y:2017,ty:'Journal',t:'Value added food products from Palmyrah palm (Borassus flabellifer L.)',v:'Journal of Nutrition and Health Sciences 4(1): 105',doi:'10.15744/2393-9060.4.105',s:'qxL8FJ1GzNcC',c:60},
+{y:2016,ty:'Journal',t:'Estimation of vitamins, minerals and amino acids in Palmyra palm (Borassus flabellifer L.) fruit pulp',v:'International Research Journal of Pharmacy 7: 70–73',s:'CHSYGLWDkRkC',c:9},
+{y:2015,ty:'Journal',t:'Physico-chemical properties of palmyrah fruit pulp (Borassus flabellifer L.)',v:'Journal of Nutrition & Food Sciences 5: 391',doi:'10.4172/2155-9600.1000391',s:'4DMP91E08xMC',c:41},
+{y:2015,ty:'Journal',t:'Qualitative phytochemical screening, GC-MS analysis and antibacterial activity of palmyra fruit pulp (Borassus flabellifer L.)',v:'Int. J. Pharma and Bio Sciences 6(2): 430–435',s:'kNdYIx-mwKoC',c:11},
+{y:2015,ty:'Journal',t:'GC-MS analysis of bioactive compounds in ethanolic root extract of Palmyra palm (Borassus flabellifer L.)',v:'Indo American Journal of Pharmaceutical Research 5(3): 1030–1033',s:'Se3iqnhoufwC'},
+{y:2014,ty:'Journal',t:'Physicochemical and functional characteristics of powder prepared from palmyra fruit pulp (Borassus flabellifer L.)',v:'Int. J. Current Microbiology and Applied Sciences 3(9): 352–356',s:'eQOLeE2rZwMC',c:21},
+{y:2012,ty:'Journal',t:'Hydration characteristics of wheat grain',v:'Agricultural Engineering International: CIGR Journal 14(1): 116–119',s:'2osOgNQ5qMEC',c:31},
+{y:2010,ty:'Journal',t:'Development of large scale drying system for chillies (Capsicum annum)',v:'Agricultural Engineering International: CIGR Journal 12(1)',s:'9yKSN-GCB0IC',c:6},
+{y:2007,ty:'Journal',t:'Dehydration kinetics of sweet pepper (Capsicum annum L.)',v:'Journal of Food Engineering 81(2): 282–286',s:'u5HHmVD_uO8C',c:99},
+// national journals
+{y:2025,ty:'Journal',t:'Banana pseudostem: rural based undiscovered functional food',v:'Progressive Research: An International Journal 20 (Special Issue 1)',s:'WbkHhVStYXYC'},
+{y:2024,ty:'Journal',t:'Studies on low cost production of Palmyrah seedlings (Borassus flabellifer L.)',v:'Journal of Pharmacognosy and Phytochemistry 13(1): 417–419'},
+{y:2024,ty:'Journal',t:'Studies on sex expression in palmyrah (Borassus flabellifer L.) in Andhra Pradesh conditions',v:'Journal of Pharmacognosy and Phytochemistry 13(5): 764–766',s:'XiSMed-E-HIC'},
+{y:2024,ty:'Journal',t:'Palmyrah (Borassus flabellifer L.) tuber in India: present status and scope',v:'Asian Journal of Current Research 9(2): 73–80',s:'1sJd4Hv_s6UC',c:9},
+{y:2024,ty:'Journal',t:'Development and characterization of foam mat dried palmyrah fruit pulp powder',v:'Journal of Plantation Crops 52(1): 10–20',s:'NhqRSupF_l8C',c:4},
+{y:2020,ty:'Journal',t:'Effect of manures on growth and yield of turmeric in the agency areas of East Godavari district',v:'Journal of Pharmacognosy and Phytochemistry 9(2): 1590–1592',s:'D03iK_w7-QYC'},
+{y:2018,ty:'Journal',t:'Studies on suitability of existing climbing devices for palmyrah palm (Borassus flabellifer L.)',v:'Journal of Plantation Crops 46(2): 147',s:'4TOpqqG69KYC'},
+{y:2016,ty:'Journal',t:'Effect of different levels of defoliation on inflorescence sap yield and tender fruit endosperm yield in Palmyrah',v:'The Journal of Research ANGRAU 43(3&4): 58–62',s:'ULOm3_A8WrAC',c:2},
+{y:2016,ty:'Journal',t:'Root distribution pattern of Palmyrah (Borassus flabellifer L.) in red sandy soils of East Godavari district of Andhra Pradesh',v:'Progressive Research 11: 6093–6095',s:'IWHjjKOFINEC'},
+{y:2015,ty:'Journal',t:'Optimization of process parameters for production of palmyrah palm jaggery',v:'Journal of Agricultural Engineering 52(2): 14–19',s:'3fE2CSJIrl8C',c:8},
+{y:2014,ty:'Journal',t:'Optimization of process parameters for palmyrah jaggery production',v:'The Andhra Agricultural Journal 61(1): 192–196',s:'Y0pCki6q_DkC'},
+{y:2014,ty:'Journal',t:'Processing and technology for millet based food products: a review',v:'Journal of Ready to Eat Food 1(2): 32–48',s:'Wp0gIr-vW9MC',c:253},
+{y:2014,ty:'Journal',t:'Green synthesis, antimicrobial and antioxidant effects of silver nanoparticles using Canthium coromandelicum leaves extract',v:'Research Journal of Microbiology 9(3): 142',s:'IjCSPb-OGe4C',c:29},
+{y:2014,ty:'Article',t:'Versatile palmyrah palm for prosperity',v:'Indian Horticulture 59(6)',s:'ZHo1McVdvXMC'},
+{y:2013,ty:'Journal',t:'Physico-chemical and functional characteristics of flour produced from Palmyrah tuber (Borassus flabellifer L.)',v:'Journal of Plantation Crops 41(3): 437–440',s:'zYLM7Y9cAGgC'},
+{y:2013,ty:'Journal',t:'Jaggery from Palmyrah palm (Borassus flabellifer L.): present status and scope',v:'Indian Journal of Traditional Knowledge 12(4): 714–717',s:'UeHWp8X0CEIC',c:54},
+{y:2012,ty:'Journal',t:'Chironji nut (Buchanania lanzan) processing, present practices and scope',v:'Indian Journal of Traditional Knowledge 11(1)',s:'d1gkVwhDpl0C',c:57},
+{y:2010,ty:'Journal',t:'Effect of drying on quality of bell pepper (Capsicum annum L.)',v:'ADIT Journal of Engineering 7(1): 43–48',s:'W7OEmFMy1HYC'},
+{y:2009,ty:'Journal',t:'Grain processing and preservation for entrepreneur development',v:'Agricultural Engineering Today 33(3)',s:'u-x6o8ySG0sC'},
+// books / chapters
+{y:2023,ty:'Book chapter',t:'Utilisation of Palmyrah (Borassus flabellifer L.) palm for sustainable development in coastal areas',v:'13th National Symposium of ISCAR',s:'yD5IFk8b50cC'},
+{y:2022,ty:'Book chapter',t:'Collection and conservation of Palmyrah (Borassus flabellifer L.) germplasm under AICRP Palms',v:'Biodiversity, ecosystem services and climate change, Govt. of Karnataka: 43–50',s:'a0OBvERweLwC'},
+{y:2017,ty:'Book chapter',t:'Post harvest technology of Palmyrah (Borassus flabellifer L.)',v:'Product diversification in plantation crops, Today & Tomorrow\'s Printers & Publishers, ch. 10: 277–295'},
+{y:2014,ty:'Book chapter',t:'Inflorescence sap (neera) and its products from Palmyrah (Borassus flabellifer L.)',v:'Technologies for Sustainable Rural Development (TSRD-2014): 100–106',s:'xtRiw3GOFMkC'},
+// selected conference papers
+{y:2025,ty:'Conference',t:'Studies on freeze drying of palmyrah inflorescence sap',v:'59th ISAE Convention, ICAR-CIAE Bhopal'},
+{y:2024,ty:'Conference',t:'Importance of palmyrah palm in Indian agriculture: present status and scope (lead lecture)',v:'58th ISAE Convention, VNMKV Parbhani'},
+{y:2024,ty:'Conference',t:'Optimization and characterization of pectin extracted from Palmyrah palm fruit pulp using response surface methodology',v:'58th ISAE Convention, VNMKV Parbhani'},
+{y:2023,ty:'Conference',t:'Moisture sorption isotherms of Palmyrah (Borassus flabellifer L.) jaggery',v:'PLACROSYM XXV, ICAR-IIOPR Pedavegi'},
+{y:2022,ty:'Conference',t:'Optimization of process parameters for foam mat drying of Palmyrah fruit pulp',v:'56th ISAE Convention, TNAU Coimbatore'},
+{y:2022,ty:'Conference',t:'Optimisation of osmotic dehydration of ice apple (Borassus flabellifer L.) in sugar solutions',v:'56th ISAE Convention, TNAU Coimbatore'},
+{y:2022,ty:'Conference',t:'Entrepreneurship development through palmyrah sap and sap based products in tribal area',v:'National Conference on Tribal Horticulture (best oral presentation)'},
+{y:2021,ty:'Conference',t:'Palmyrah palm products and byproducts in India: present status and scope',v:'ByPalma 2021, 2nd International Conference on Byproducts of Palms (online)'},
+{y:2021,ty:'Conference',t:'Post harvest management of Palmyrah fruit (Borassus flabellifer L.): present status and scope',v:'ISAE conference, RPCAU Pusa, Bihar'},
+{y:2019,ty:'Conference',t:'Development of technology for fresh sap collection from Palmyrah for promotion of health drink',v:'ISAE symposium'},
+{y:2018,ty:'Conference',t:'Cool Box Technology (CBT): sap collection from Palmyrah for development of health drink',v:'52nd ISAE Convention, AAU Anand'},
+{y:2016,ty:'Conference',t:'Nutrient content of inflorescence sap of Palmyrah palm under different processing methods',v:'National Conference on Palmyra Palm, Navsari'},
+{y:2015,ty:'Conference',t:'Performance and evaluation of available climbers for Palmyrah palm climbing',v:'GRISAAS-2015, RVSKVV Gwalior'},
+{y:2014,ty:'Conference',t:'Studies on the growth and development of leaf, stalk and inflorescence in different age groups of palmyrah palms',v:'PLACROSYM XXI, Kozhikode'},
+{y:2013,ty:'Conference',t:'Nutrient composition in Palmyrah tubers (Borassus flabellifer L.)',v:'Int. Conference on Tropical Roots and Tubers, Thiruvananthapuram'},
+{y:2012,ty:'Conference',t:'Post-harvest technology of Palmyrah (Borassus flabellifer L.): present practises and scope',v:'International Conference on Food Processing, Hyderabad',s:'_kc_bZDykSQC',c:13},
+{y:2011,ty:'Conference',t:'Processing and preservation of Palmyrah neera',v:'45th ISAE Convention, PDKV Akola'},
+{y:2011,ty:'Conference',t:'Food from Palmyra palm (Borassus flabellifer L.): present practices and scope',v:'XXIV National Convention of Agricultural Engineers',s:'KxtntwgDAa4C',c:4},
+{y:2010,ty:'Conference',t:'Current status of value added food products from Palmyrah palm',v:'National seminar, MPUAT Udaipur'},
+{y:2009,ty:'Conference',t:'Design related physical properties of major cereals',v:'International Conference on Food Security, IIT Kharagpur',s:'rO6llkc54NcC',c:6},
+{y:2009,ty:'Conference',t:'Traditional processing and some properties of Chironji nut (Buchanania lanzan) and kernels',v:'National workshop, CIPHET Ludhiana',s:'UxriW0iASnsC',c:3},
+{y:2001,ty:'Conference',t:'Study of infiltration characteristics of soils at Konanki and Uppugunduru operational research project sites',v:'6th National Seminar of ISCAR, Hyderabad'}];
+const KW={sap:/sap|neera|jaggery|inflorescence/i,fruit:/fruit|pulp|ice apple|pectin|endosperm/i,seed:/tuber|haustorium|seedling/i,roots:/root/i,trunk:/climb/i,leaves:/leaf|defoliation/i};
+const isPalm=t=>/palmyr|borassus|ice apple|palm/i.test(t)&&!/caryota|fishtail/i.test(t);
+PUBS.forEach(p=>{p.p=isPalm(p.t)?Object.keys(KW).filter(k=>KW[k].test(p.t)):[]});
+
+const TECH=[
+{t:'Ready-to-serve sap drink',d:'Process technology for an RTS beverage from palmyrah inflorescence sap or fruit sap.',p:'sap',ic:'bottle'},
+{t:'Palmyrah jaggery and sugar',d:'Process technology for jaggery and sugar from inflorescence sap or fruit sap.',p:'sap',img:'palm-sugar'},
+{t:'Tender fruit endosperm candy',d:'A candy from the tender jelly-like endosperm (nungu, ice apple).',p:'fruit',img:'fruit-cut'},
+{t:'Tender fruit preservation',d:'Process technology for preserving tender palmyrah fruit beyond the season.',p:'fruit',ic:'jar'},
+{t:'Ripe fruit bar',d:'A fruit bar developed from ripened palmyrah fruit pulp.',p:'fruit',ic:'bar'},
+{t:'Blended fruit leather',d:'Process technology for a blended palmyrah leather or bar.',p:'fruit',ic:'leather'},
+{t:'Blended RTS fruit drink',d:'Process technology for a blended ready-to-serve drink from ripened fruit.',p:'fruit',ic:'glass'},
+{t:'Tuber flour snacks',d:'Snack products developed from palmyrah tuber flour.',p:'seed',ic:'snack'},
+{t:'Debittered tuber flour',d:'Process technology to remove the bitterness of palmyrah tuber flour.',p:'seed',ic:'sack'},
+{t:'Spongy endosperm health mix',d:'A health mix from the spongy endosperm (haustorium) of the germinating seed.',p:'seed',ic:'bowl'}];
+const PATS=[
+{t:'Pure and natural palmyrah jaggery and jaggery powder',d:'Process technology, patent filed.',p:'sap',u:SCH+'738O_yMBCRsC'},
+{t:'Palmyrah fruit pulp extractor',d:'Machine design, patent filed. Development and evaluation published in the CIGR Journal, 2023.',p:'fruit',u:SCH+'_xSYboBqXhAC'}];
+const STUD=[{t:'Suitability of existing climbing devices for palmyrah',p:'trunk',y:2018},{t:'Root distribution pattern in red sandy soils',p:'roots',y:2016},{t:'Effect of defoliation on sap and tender fruit yield',p:'leaves',y:2016}];
+const PARTS={
+leaves:{n:'Leaves',sub:'Defoliation and growth studies',note:'The fan leaves feed the palm. His group measured how removing leaves changes sap and tender-fruit yield, and how leaves, stalks and inflorescences grow with the palm\'s age.'},
+fruit:{n:'Fruit',sub:'Pulp, nungu and fruit products',note:'The richest part of his work: physical and chemical properties of the fruit and pulp, a patented pulp extractor, pulp powder, pectin, candy, bars, leather and drinks.'},
+sap:{n:'Sap',sub:'Neera, jaggery and palm sugar',note:'Sweet sap from the inflorescence: cool-box collection to keep neera fresh, ready-to-serve drinks, freeze-drying, and a patented process for natural jaggery and jaggery powder.'},
+trunk:{n:'Trunk',sub:'Climbing the palm',note:'Every harvest depends on climbing a tall, unbranched trunk. He tested whether existing climbing devices suit the palmyrah.'},
+roots:{n:'Roots',sub:'Root system and root extract',note:'Root distribution in red sandy soils of East Godavari, and the bioactive compounds in an ethanolic root extract.'},
+seed:{n:'Seed & tuber',sub:'Tuber flour and health mix',note:'A germinating seed grows an edible tuber and a spongy endosperm. He developed tuber flour, removed its bitterness, and turned both into snacks and a health mix.'}};
+const ORDER=['leaves','fruit','sap','trunk','roots','seed'];
+
+const HOT={
+who:{m:'Profile',t:'Dr. P. C. Vengaiah',d:'Senior Scientist (Food Science & Technology). Ph.D. in Agricultural Engineering, specialising in processing and food engineering. Expert member for neera processing and neera-based products from palmyrah and coconut for the Government of Andhra Pradesh.',l:[['ORCID','https://orcid.org/0000-0002-8058-0898'],['LinkedIn','https://www.linkedin.com/in/drpcv/']]},
+scholar:{m:'Google Scholar · December 2026',t:'814 citations, h-index 12',d:'473 citations since 2021, i10-index 15. His most-cited paper, a review of millet processing (2014), has 253 citations.',l:[['Open Scholar profile','https://scholar.google.com/citations?user=2IROVR0AAAAJ&hl=en']]},
+base:{m:'Pandirimamidi, Andhra Pradesh',t:'Horticultural Research Station',d:'ICAR-AICRP on Plantation Crops at Dr. Y. S. R. Horticultural University (Govt. of Andhra Pradesh), Pandirimamidi 533288, in the tribal agency area of Polavaram district.',l:[]},
+jaggery:{m:'Patent filed · technology',t:'Natural palmyrah jaggery and jaggery powder',d:'A process for pure, natural jaggery and jaggery powder from inflorescence or fruit sap, backed by papers on optimising jaggery production and its moisture sorption.',l:[['Patent record on Scholar',SCH+'738O_yMBCRsC'],['Jaggery review, 2013',SCH+'UeHWp8X0CEIC']]},
+neera:{m:'Technology',t:'Fresh sap and neera drinks',d:'Cool Box Technology for collecting sap without fermentation, a ready-to-serve sap beverage and freeze-dried sap. Expert member, Government of Andhra Pradesh committee on neera policy, 2011 and 2018.',l:[['Neera chapter, 2014',SCH+'xtRiw3GOFMkC']]},
+rkvy:{m:'RKVY project · ₹2.06 crore',t:'Palmyrah processing pilot plant',d:'Establishment of a pilot plant for demonstration and training on palmyrah products for tribal empowerment in the agency area of East Godavari district. In July 2017 it trained 90 people from Andhra Pradesh and Telangana in three four-day residential programmes.',l:[]},
+p_extractor:{m:'CIGR Journal · 2023',t:'A machine to extract palmyrah pulp',d:'Development and evaluation of a palmyrah fruit pulp extractor, also filed as a patent. It grew out of his doctoral research on extracting and processing the pulp.',l:[['Read the article',SCH+'_xSYboBqXhAC']]},
+p_value:{m:'J. Nutrition and Health Sciences · 2017 · 60 citations',t:'Value added food products from Palmyrah palm',d:'His most-cited paper on the palmyrah, surveying the foods that can be made from the palm.',l:[['Read the article','https://doi.org/10.15744/2393-9060.4.105']]},
+p_review:{m:'The Pharma Innovation Journal · 2021 · 26 citations',t:'Palmyrah fruit: a source of immunity and healthy food',d:'A review of the fruit\'s nutrition and health value.',l:[['Read the article',SCH+'M05iB0D1s5AC']]},
+j_phd:{m:'Doctoral research',t:'Extraction and processing of palmyrah pulp',d:'Ph.D. in Agricultural Engineering (Processing and Food Engineering): development of technology for extraction and processing of palmyrah fruit pulp for value-added products. Postgraduate research: dehydration of sweet pepper.',l:[['Pulp extractor paper',SCH+'_xSYboBqXhAC']]},
+j_ce:{m:'2015',t:'Chartered Engineer',d:'Chartered Engineer, Institution of Engineers (India), Kolkata. Elevated to Fellow in 2025.',l:[]},
+j_now:{m:'Today',t:'Senior Scientist, Food Science & Technology',d:'ICAR-AICRP on Plantation Crops, Horticultural Research Station, Pandirimamidi. Master trainer for PMFME in Andhra Pradesh since 2020, and regional coordinator of the AP Academy of Sciences for 2026–2029.',l:[]},
+a_gold:{m:'26 June 2026',t:'University gold medal, Best Research Scientist',d:'Presented by Dr. Y. S. R. Horticultural University on its 19th foundation day.',l:[]},
+a_apas:{m:'19 November 2026',t:'Fellow, Andhra Pradesh Academy of Sciences',d:'Also appointed the Academy\'s regional coordinator for 2026–2029.',l:[]},
+a_ie:{m:'2025',t:'Fellow, Institution of Engineers (India)',d:'Following his Chartered Engineer status from 2015.',l:[]},
+n_iei:{m:'Fellow · Chartered Engineer',t:'Institution of Engineers (India)',d:'Chartered Engineer since 2015, Fellow since 2025.',l:[]},
+n_resource:{m:'Resource person',t:'Training for national bodies',d:'Resource person on food processing and value addition for CDB, KVIC, NABARD, DCCD and APFPS. Ran six DCCD trainings and two CDB trainings.',l:[]},
+n_expert:{m:'Committees and examining',t:'Expert and examiner roles',d:'Expert member on the AP neera policy committee (2011, 2018); external examiner for M.Tech (Food Processing) at JNTU Kakinada and for theses at TNAU Coimbatore; selection panel member for ICAR-IIOPR, Pedavegi.',l:[]}};
+
+const JOURNEY=[
+{y:'2001',t:'Starts with soil and water',d:'First papers, on soil infiltration and hydraulic conductivity, at the ISCAR national seminar. Life member, Indian Society of Agricultural Engineers.'},
+{y:'2007',t:'First international journal paper',d:'Dehydration kinetics of sweet pepper, Journal of Food Engineering. It now has 99 citations.'},
+{y:'2009',t:'Grain processing with IIT Kharagpur',d:'Cereal flaking and wheat hydration studies with Prof. P. P. Srivastav and Prof. G. C. Majumdar.'},
+{y:'2010',t:'Turns to the palmyrah',d:'First paper on value-added palmyrah foods, MPUAT Udaipur.'},
+{y:'2011',t:'Neera policy expert',d:'Expert member, Government of Andhra Pradesh committee on neera policy. Served again in 2018.'},
+{y:'2015',t:'Chartered Engineer',d:'Institution of Engineers (India).'},
+{y:'2017',t:'Colombo lecture and RKVY training',d:'International symposium lecture in Sri Lanka; three residential trainings for 90 people.'},
+{y:'2020',t:'PMFME master trainer',d:'For fruits, vegetables and minor forest produce in Andhra Pradesh.'},
+{y:'2023',t:'Pulp extractor published',d:'The machine from his doctoral work appears in the CIGR Journal.'},
+{y:'2025',t:'Fellow, Institution of Engineers',d:'Also best service award in a tribal area, ITDA.'},
+{y:'2026',t:'Gold medal and fellowship',d:'University gold medal, Fellow and regional coordinator of the AP Academy of Sciences.'}];
+const EDU=[
+{m:'Doctorate',t:'Ph.D., Agricultural Engineering',d:'Major in Processing and Food Engineering. Thesis: development of technology for extraction and processing of palmyrah fruit pulp for value-added products.'},
+{m:'Postgraduate',t:'Postgraduate research',d:'Dehydration studies of sweet pepper.'},
+{m:'Mentoring',t:'Students guided',d:'One Ph.D. and three postgraduate students.'},
+{m:'Outreach',t:'Writing for farmers',d:'44 popular articles in Telugu and four radio and TV programmes.'}];
+
+const HOME={n:'Pandirimamidi',lat:17.42,lon:81.78};
+const SITES=[
+{n:'Colombo',lat:6.93,lon:79.86,y:2017,ty:'International',d:'Lecture on palmyrah cultivation, utilisation and value addition in India, at the international symposium on upgrading the palmyrah industry, Palmyrah Development Board, Jaffna.'},
+{n:'Bhopal',lat:23.26,lon:77.41,y:2025,ty:'Conference',d:'Freeze drying of palmyrah sap, 59th ISAE convention, ICAR-CIAE. Also CSIR-AMPRI workshop, 2014.'},
+{n:'Parbhani',lat:19.27,lon:76.77,y:2024,ty:'Conference',d:'Lead lecture on the palmyrah in Indian agriculture, 58th ISAE convention, VNMKV.'},
+{n:'Pedavegi',lat:16.8,lon:81.13,y:2023,ty:'Conference',d:'Pulp extractor and jaggery sorption isotherms, PLACROSYM XXV, ICAR-IIOPR.'},
+{n:'Kahikuchi',lat:26.13,lon:91.6,y:2023,ty:'Award',d:'Best presentation award, AICRP annual group meeting, Assam Agricultural University.'},
+{n:'Coimbatore',lat:11.02,lon:76.96,y:2022,ty:'Conference',d:'Foam-mat drying and osmotic dehydration of ice apple, 56th ISAE convention, TNAU. Also PLACROSYM XX, 2012.'},
+{n:'Pusa',lat:25.98,lon:85.67,y:2021,ty:'Conference',d:'Post-harvest management of palmyrah fruit, ISAE conference.'},
+{n:'Bengaluru',lat:13.13,lon:77.49,y:2026,ty:'Award',d:'Best oral presentation on Caryota urens, NSPPI, ICAR-IIHR.'},
+{n:'Anand',lat:22.56,lon:72.95,y:2018,ty:'Conference',d:'Cool Box Technology for sap collection, 52nd ISAE convention, AAU.'},
+{n:'Bapatla',lat:15.9,lon:80.47,y:2018,ty:'Conference',d:'Health drink from palmyrah, national conference, College of Agricultural Engineering.'},
+{n:'Visakhapatnam',lat:17.69,lon:83.22,y:2017,ty:'Conference',d:'Characterisation of palmyrah sap, AP Science Congress.'},
+{n:'Bagalkot',lat:16.18,lon:75.7,y:2017,ty:'Award',d:'Best presentation award, AICRP annual group meeting, UHS Bagalkot.'},
+{n:'Navsari',lat:20.95,lon:72.92,y:2016,ty:'Conference',d:'Nutrients in palmyrah sap and root distribution, National Conference on Palmyra Palm.'},
+{n:'Bhubaneswar',lat:20.3,lon:85.82,y:2016,ty:'Award',d:'Best paper award for optimising palm jaggery, ISAE convention, OUAT.'},
+{n:'Jalgaon',lat:21.0,lon:75.56,y:2016,ty:'Conference',d:'Inflorescence sap yield, global conference on agriculture.'},
+{n:'Gwalior',lat:26.22,lon:78.18,y:2015,ty:'Conference',d:'Performance of climbers for palmyrah, GRISAAS-2015.'},
+{n:'Kozhikode',lat:11.26,lon:75.78,y:2014,ty:'Conference',d:'Tuber flour moisture and sap nutrients, PLACROSYM XXI.'},
+{n:'Ludhiana',lat:30.9,lon:75.86,y:2014,ty:'Conference',d:'Nutritional value of palmyrah fruit pulp, NSICON 2014. Also CIPHET workshop, 2009.'},
+{n:'Hyderabad',lat:17.39,lon:78.49,y:2013,ty:'Conference',d:'Palmyrah tuber flour, 47th ISAE convention; food processing conference 2012; ECOBASM 2014.'},
+{n:'Thiruvananthapuram',lat:8.52,lon:76.94,y:2013,ty:'Conference',d:'Palmyrah tubers, international conference on tropical roots and tubers.'},
+{n:'Thanjavur',lat:10.79,lon:79.14,y:2013,ty:'Conference',d:'Processing and nutrition of tuber flour, 3rd INCOFTECH, IICPT.'},
+{n:'Akola',lat:20.7,lon:77.0,y:2011,ty:'Conference',d:'Processing and preservation of palmyrah neera, 45th ISAE convention.'},
+{n:'Udaipur',lat:24.58,lon:73.71,y:2010,ty:'Conference',d:'Value-added palmyrah foods, national seminar, MPUAT.'},
+{n:'Kharagpur',lat:22.31,lon:87.31,y:2009,ty:'Conference',d:'Cereal properties and wheat hydration, international conference, IIT Kharagpur.'},
+{n:'Pantnagar',lat:29.02,lon:79.49,y:2009,ty:'Conference',d:'Pretreatment and dehydration of bell pepper, GBPUAT.'},
+{n:'Mysuru',lat:12.3,lon:76.64,y:2008,ty:'Conference',d:'Quality of dried bell pepper, 6th International Food Conference.'},
+{n:'New Delhi',lat:28.61,lon:77.21,y:2006,ty:'Conference',d:'Puffing of paddy hybrids, 2nd International Rice Congress.'}];
+const AWARDS=[
+{y:'Dec 2026',t:'Padmasri Dr. I. V. Subbarao Rytunestam Award',b:'Rytunestam Foundation, best research for 2026'},
+{y:'Nov 2026',t:'Fellow and regional coordinator',b:'Andhra Pradesh Academy of Sciences'},
+{y:'Sep 2026',t:'Best oral presentation',b:'NSPPI, ICAR-IIHR Bengaluru, on Caryota urens in agroforestry'},
+{y:'Aug 2026',t:'Best service award',b:'District Collector, Polavaram district'},
+{y:'Jun 2026',t:'University gold medal, Best Research Scientist',b:'Dr. Y. S. R. Horticultural University'},
+{y:'Jun 2026',t:'World Visionary Research Award',b:'Record Owner, New Delhi'},
+{y:'Aug 2025',t:'Best service in tribal area',b:'Project Officer, ITDA'},
+{y:'2025',t:'Fellow',b:'Institution of Engineers (India)'},
+{y:'2024–25',t:'Best centre award',b:'ICAR-AICRP on Plantation Crops'},
+{y:'2024',t:'Best Research Scientist, Food Technology',b:'Eruvaaka Foundation'},
+{y:'2023',t:'Best presentation award',b:'AICRP annual group meeting, AAU Kahikuchi'},
+{y:'2022',t:'Best oral presentation',b:'National Conference on Tribal Horticulture'},
+{y:'2021',t:'Incredible Research Award',b:'Record Owner, New Delhi'},
+{y:'2020',t:'Excellence in Research Award',b:'Samagra Vikas Welfare Society, Lucknow'},
+{y:'2018',t:'Swadeshi Palmyrah Award',b:'Swadeshi movement, Chidambaram'},
+{y:'2017',t:'Best presentation award',b:'AICRP annual group meeting, UHS Bagalkot'},
+{y:'2016',t:'Best paper award',b:'ISAE convention, OUAT Bhubaneswar'},
+{y:'2008',t:'Best poster prize',b:'National seminar on food grain processing, Vijayawada'}];
+const NET=[
+{n:'Institution of Engineers (India)',k:'Fellowship',r:0,d:'Fellow (2025); Chartered Engineer (2015).'},
+{n:'AP Academy of Sciences',k:'Fellowship',r:0,d:'Fellow and regional coordinator, 2026–2029.'},
+{n:'Indian Society of Agricultural Engineers',k:'Membership',r:1,d:'Life member since 2001.'},
+{n:'Indian Society of Plantation Crops',k:'Membership',r:1,d:'Life member since 2012.'},
+{n:'Nutrition Society of India',k:'Membership',r:1,d:'Life member since 2011.'},
+{n:'Association of Food Scientists & Technologists',k:'Membership',r:1,d:'Life member since 2010.'},
+{n:'Indian Science Congress Association',k:'Membership',r:1,d:'Life member since 2010.'},
+{n:'American Society of Agricultural & Biological Engineers',k:'Membership',r:1,d:'Member since 2009.'},
+{n:'International Society of Food Engineers',k:'Membership',r:1,d:'Member since 2008.'},
+{n:'SWEFT, Meerut',k:'Membership',r:1,d:'Life member, Society for World Environment, Food and Technology, since 2020.'},
+{n:'Indian Red Cross Society',k:'Membership',r:1,d:'Life member since 2013.'},
+{n:'CDB',k:'Training body',r:2,d:'Resource person; two trainings organised.'},
+{n:'KVIC',k:'Training body',r:2,d:'Resource person on food processing and value addition.'},
+{n:'NABARD',k:'Training body',r:2,d:'Resource person on food processing and value addition.'},
+{n:'DCCD',k:'Training body',r:2,d:'Resource person; six trainings organised.'},
+{n:'APFPS',k:'Training body',r:2,d:'Resource person on food processing and value addition.'},
+{n:'PMFME, Andhra Pradesh',k:'Committee',r:2,d:'Master trainer for fruits, vegetables and minor forest produce since 2020.'},
+{n:'AP neera policy committee',k:'Committee',r:2,d:'Expert member, 2011 and 2018.'}];
+
+/* ================= helpers ================= */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+$$('.split').forEach(h=>{h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')});
+
+/* metrics */
+const MET=[[814,'citations'],[12,'h-index'],[TECH.length,'technologies'],[2,'patents filed']];
+$('#metrics').innerHTML=MET.map(([n,l])=>`<div><b data-n="${n}">${n}</b><span>${l}</span></div>`).join('');
+function countUp(){if(RM)return;$$('#metrics b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* ================= dossier (hotspots) ================= */
+const dos=$('#dos');let dosOn=null;
+function openDos(btn){
+  const k=btn.dataset.k,h=HOT[k];if(!h)return;
+  $$('.hs').forEach(b=>b.classList.toggle('on',b===btn));
+  dos.innerHTML=`<button class="x" aria-label="Close">×</button><span class="mono">${esc(h.m)}</span><h3>${esc(h.t)}</h3><p>${esc(h.d)}</p>${h.l.length?`<div class="lk">${h.l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</div>`:''}`;
+  const r=btn.getBoundingClientRect(),W=Math.min(380,innerWidth-24);
+  let x=r.right+12;if(x+W>innerWidth-12)x=r.left-W-12;if(x<12)x=12;
+  let y=Math.min(Math.max(12,r.top-40),innerHeight-dos.offsetHeight-90);
+  dos.style.left=x+'px';dos.style.top=Math.max(12,y)+'px';
+  dos.classList.add('show');dosOn=btn;pause();
+  dos.querySelector('.x').focus({preventScroll:true});
+}
+function closeDos(){dos.classList.remove('show');$$('.hs').forEach(b=>b.classList.remove('on'));if(dosOn)dosOn.focus({preventScroll:true});dosOn=null}
+document.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){e.stopPropagation();openDos(h);return}if(e.target.closest('#dos .x')||(!e.target.closest('#dos')&&dosOn))closeDos()});
+addEventListener('scroll',()=>{if(dosOn){const r=dosOn.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)closeDos()}},{passive:true});
+
+/* ================= player ================= */
+const scenes=$$('.scene'),DUR=9000;
+let cur=0,playing=false,t0=0,elapsed=0,autoScroll=0;
+$('#segs').innerHTML=scenes.map((s,i)=>`<button data-i="${i}" aria-label="Go to ${esc(s.dataset.title)}"><i><b></b></i><span>${esc(s.dataset.title)}</span></button>`).join('');
+const segs=$$('#segs button');
+function setCur(i){cur=i;segs.forEach((b,j)=>{b.classList.toggle('cur',j===i);b.style.setProperty('--p',j<i?'100%':'0%')});$('#plab').textContent=scenes[i].dataset.title;scenes.forEach((s,j)=>s.querySelector('.stage').classList.toggle('live',j===i));if(i===0)countUp()}
+function go(i){if(i>=scenes.length){pause();return}autoScroll=performance.now();scenes[i].scrollIntoView({behavior:RM?'auto':'smooth'});setCur(i);elapsed=0;t0=performance.now()}
+function icon(){$('#pic').innerHTML=playing?'<path d="M4 2h4v14H4zM10 2h4v14h-4z" fill="currentColor"/>':'<path d="M4 2l12 7-12 7z" fill="currentColor"/>';$('#play').setAttribute('aria-label',playing?'Pause the story':'Play the story')}
+function play(){if(playing)return;playing=true;t0=performance.now()-elapsed;icon();if(cur===scenes.length-1&&elapsed>=DUR)go(0)}
+function pause(){if(!playing)return;playing=false;elapsed=performance.now()-t0;icon()}
+$('#play').onclick=()=>playing?pause():play();
+$('#begin').onclick=()=>{play()};
+$('#segs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=scenes.indexOf(e.target.closest('.scene'));if(i!==cur&&performance.now()-autoScroll>1200){setCur(i);elapsed=0;t0=performance.now()}}}),{rootMargin:'-45% 0px -50% 0px'});
+scenes.forEach(s=>ioS.observe(s));
+['wheel','touchmove'].forEach(ev=>addEventListener(ev,()=>{if(playing&&performance.now()-autoScroll>1200){elapsed=0;t0=performance.now()}},{passive:true}));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();playing?pause():play()}if(e.key==='Escape'){closeDos();closeFan()}});
+setCur(0);
+
+/* ================= fan navigation ================= */
+const fan=$('#fan'),CH=scenes.slice(1,7);
+const FC=[450,470],R=420;
+const sub=['Technologies, patents','Papers and chapters','Education, milestones','Visits, venues','Awards, honours','Societies, bodies'];
+let bl='';
+CH.forEach((s,i)=>{const a0=180+i*30+1.5,a1=a0+27,am=(a0+a1)/2,rad=d=>d*Math.PI/180;
+  let pts=[`${FC[0]},${FC[1]}`];const n=10;for(let j=0;j<=n;j++){const a=rad(a0+(a1-a0)*j/n),r=j%2?R*.9:R;pts.push(`${(FC[0]+Math.cos(a)*r).toFixed(1)},${(FC[1]+Math.sin(a)*r).toFixed(1)}`)}
+  let pl='';for(let j=1;j<n;j+=2){const a=rad(a0+(a1-a0)*j/n);pl+=`M${FC[0]} ${FC[1]}L${(FC[0]+Math.cos(a)*R*.86).toFixed(1)} ${(FC[1]+Math.sin(a)*R*.86).toFixed(1)}`}
+  const tx=FC[0]+Math.cos(rad(am))*265,ty=FC[1]+Math.sin(rad(am))*265,rot=am>270?am-360:am-180,flip=am>270?am:am+180;
+  bl+=`<a class="blade" href="#${s.id}" style="--r0:${(270-am).toFixed(1)}deg;--n:${i}" tabindex="0" aria-label="${esc(s.dataset.title)}"><polygon class="bl" points="${pts.join(' ')}"/><path class="pl" d="${pl}"/><g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(am>270?am:am-180).toFixed(1)})"><text text-anchor="middle" y="0">${esc(s.dataset.title)}</text><text class="s" text-anchor="middle" y="20">${sub[i]}</text></g></a>`});
+$('#fansvg').innerHTML=bl+`<a class="hub" href="#contact" aria-label="Contact"><circle cx="${FC[0]}" cy="${FC[1]}" r="58"/><text x="${FC[0]}" y="${FC[1]+6}" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="#183D32">Contact</text></a>`;
+function openFan(){fan.classList.add('open');pause();setTimeout(()=>fan.querySelector('.blade').focus({preventScroll:true}),300)}
+function closeFan(){fan.classList.remove('open')}
+$('#fanbtn').onclick=openFan;fan.querySelector('.close').onclick=closeFan;
+fan.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();closeFan();const i=scenes.findIndex(s=>'#'+s.id===a.getAttribute('href'));go(i)}else if(!e.target.closest('svg'))closeFan()});
+
+/* ================= pollen ================= */
+const cv=$('#pollen'),cx=cv.getContext('2d');let P=[];
+const sz=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);P=Array.from({length:80},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.8+.4,vx:Math.random()*.3,vy:-Math.random()*.3-.05,a:Math.random()*.5+.2}))};
+const roP=new ResizeObserver(sz);roP.observe(cv);
+
+/* ================= palm explorer ================= */
+const palm=$('#palm');
+function fan2(R,n){let pts=[],lines='';for(let j=0;j<=n;j++){const b=(-190+j*200/n)*Math.PI/180,r=j%2?R*.78:R;const x=(Math.cos(b)*r).toFixed(1),y=(Math.sin(b)*r).toFixed(1);pts.push(x+','+y);if(j%2===0)lines+=`M0 0L${x} ${y}`}return{pts:pts.join(' '),lines}}
+let leaves='';
+[[-124,62,32,'#c9bf98'],[124,60,32,'#c9bf98'],[-96,78,36,'#6f9073'],[96,76,36,'#6f9073'],[-68,88,39,'#5f8366'],[68,86,39,'#5f8366'],[-40,96,41,'#496B52'],[40,94,41,'#496B52'],[-13,100,42,'#557a5c'],[14,99,42,'#3f6149']].forEach(([a,L,R,c],i)=>{const f=fan2(R,22);leaves+=`<g class="leaf" style="--d:${-i*.7}s"><g transform="rotate(${a})"><path d="M0 0Q${L*.12} ${-L*.5} 0 ${-L}" stroke="#2f4a38" stroke-width="3" fill="none"/><g transform="translate(0 ${-L})"><polygon points="0,0 ${f.pts}" fill="${c}" stroke="#183D32" stroke-width=".8"/><path d="${f.lines}" stroke="#183D32" stroke-width=".5" opacity=".55"/></g></g></g>`});
+let scars='';for(let y=168;y<466;y+=11){const w=14+(y-160)/300*4;scars+=`<path d="M${210-w} ${y}Q210 ${y+3} ${210+w} ${y}" stroke="#183D32" stroke-width=".9" fill="none" opacity=".5"/>`}
+let roots='';seed=11;for(let i=0;i<26;i++){const sx=196+rnd()*28,ex=230+(rnd()-.3)*300,ey=500+rnd()*120;roots+=`<path class="root" d="M${sx.toFixed(1)} 470C${sx.toFixed(1)} ${(490+rnd()*20).toFixed(1)} ${((sx+ex)/2).toFixed(1)} ${(ey-40).toFixed(1)} ${Math.min(410,ex).toFixed(1)} ${ey.toFixed(1)}" stroke="#6b5034" stroke-width="${(1+rnd()*1.6).toFixed(1)}" fill="none"/>`}
+let fruits='';[[-26,26],[-16,32],[-34,34],[-22,40],[-8,40],[22,30],[32,36],[16,40],[26,44]].forEach(([x,y],i)=>{fruits+=`<g class="fr" style="--d:${-i*.4}s"><line x1="${x*.5}" y1="10" x2="${x}" y2="${y-6}" stroke="#3a2a1d"/><circle cx="${x}" cy="${y}" r="7" fill="#2b2118"/><circle cx="${x-2.4}" cy="${y-2.4}" r="2" fill="#B17C48" opacity=".7"/></g>`});
+const LBL={leaves:[150,70,14,34,'start'],fruit:[190,182,14,214,'start'],sap:[256,214,406,150,'end'],trunk:[224,330,406,330,'end'],roots:[300,560,406,612,'end'],seed:[70,520,14,610,'start']};
+palm.innerHTML=`<defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#7b9a7e"/><stop offset=".45" stop-color="#496B52"/><stop offset="1" stop-color="#2c4a38"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#183D32" stroke-width=".3" opacity=".18"/></pattern><clipPath id="potc"><path d="M234 226Q232 246 246 250Q260 246 258 226Z"/></clipPath></defs>
+<rect width="420" height="640" fill="#F4F0E6"/><rect width="420" height="640" fill="url(#grid)"/>
+<g id="zoom">
+<rect x="0" y="470" width="420" height="170" fill="#e2d8bd"/><path d="M0 470H420" stroke="#183D32" stroke-width="1.2"/>
+<g class="part" data-p="roots"><rect x="150" y="472" width="270" height="168" fill="transparent"/>${roots}</g>
+<g class="part" data-p="seed"><rect x="20" y="440" width="120" height="140" fill="transparent"/><g class="sprout"><path d="M70 470Q68 452 74 440M70 470Q78 454 88 448" stroke="#496B52" stroke-width="2.4" fill="none"/></g><ellipse cx="70" cy="466" rx="13" ry="10" fill="#2b2118"/><path d="M70 474C66 492 72 512 68 540C67 548 73 548 72 540C75 512 76 492 72 474Z" fill="#d9c08a" stroke="#6b5034"/></g>
+<g class="part" data-p="trunk"><rect x="170" y="150" width="80" height="320" fill="transparent"/><path d="M193 470C190 380 195 260 197 152H223C225 260 230 380 227 470Z" fill="url(#tg)" stroke="#183D32"/>${scars}</g>
+<g class="part" data-p="leaves"><circle cx="210" cy="100" r="135" fill="transparent"/><g transform="translate(210 150)">${leaves}</g></g>
+<g class="part" data-p="fruit"><circle cx="210" cy="185" r="34" fill="transparent"/><g transform="translate(210 150)">${fruits}</g></g>
+<g class="part" data-p="sap"><rect x="226" y="150" width="50" height="80" fill="transparent"/><path d="M220 158Q238 166 244 186" stroke="#8d5f33" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(246 194)"><circle class="drop" style="--d:0s" r="2.2" fill="#d9a26a"/><circle class="drop" style="--d:-.9s" r="2" fill="#d9a26a"/><circle class="drop" style="--d:-1.7s" r="1.8" fill="#d9a26a"/></g>
+<path d="M234 226Q232 246 246 250Q260 246 258 226Z" fill="#9c6a3e" stroke="#5a3b22"/><g clip-path="url(#potc)"><rect id="sapfill" x="232" y="226" width="28" height="24" fill="#e9c48f"/></g><path d="M233 222H259V227H233Z" fill="#7a4f2c"/></g>
+<g>${ORDER.map(k=>{const[ax,ay,lx,ly,an]=LBL[k];return`<g class="lbl" data-p="${k}"><line x1="${ax}" y1="${ay}" x2="${lx+(an==='start'?60:-60)}" y2="${ly-4}"/><circle cx="${ax}" cy="${ay}" r="3"/><text x="${lx}" y="${ly}" text-anchor="${an}">${PARTS[k].n}</text></g>`}).join('')}</g>
+</g>
+<text x="210" y="632" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="15" font-style="italic" fill="#183D32">Borassus flabellifer L. · Arecaceae</text>`;
+const zoom=$('#zoom');
+$('#pbtns').innerHTML=`<button class="chip" data-p="all" aria-pressed="true">Whole palm</button>`+ORDER.map(k=>`<button class="chip" data-p="${k}" aria-pressed="false">${PARTS[k].n}</button>`).join('');
+let sel=null,tab='tech';
+const TABS=[['tech','Technologies'],['pubs','Publications'],['other','Patents & studies']];
+function listFor(p,t){if(t==='tech')return TECH.filter(x=>x.p===p).map(x=>({h:x.t,s:'Process technology',d:x.d}));
+ if(t==='pubs')return PUBS.filter(x=>x.p.includes(p)).sort((a,b)=>b.y-a.y).map(x=>({h:x.t,s:x.y+' · '+x.ty,d:x.v,u:link(x)}));
+ return [...PATS.filter(x=>x.p===p).map(x=>({h:x.t,s:'Patent filed',d:x.d,u:x.u})),...STUD.filter(x=>x.p===p).map(x=>({h:x.t,s:x.y+' · Field study',d:''}))]}
+function renderPanel(){const pn=$('#panel');
+ if(!sel){pn.innerHTML=`<h3>Whole palm</h3><p class="sub">Six parts, one tree</p><p class="bn">The palmyrah gives sap, fruit, tuber, leaf and timber. Pick a part on the drawing to open the work linked to it.</p><ul class="items">${ORDER.map((k,i)=>{const n=TABS.reduce((s,[t])=>s+listFor(k,t).length,0);return`<li style="--i:${i}"><button class="chip" data-go="${k}" style="min-height:40px">${PARTS[k].n} →</button> <span class="mono">${n} linked</span></li>`}).join('')}</ul>`;return}
+ const P=PARTS[sel],L=listFor(sel,tab);
+ pn.innerHTML=`<h3>${P.n}</h3><p class="sub">${esc(P.sub)}</p><p class="bn">${esc(P.note)}</p><div class="tabs" role="tablist">${TABS.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}<sup>${listFor(sel,k).length}</sup></button>`).join('')}</div>${L.length?`<ul class="items">${L.map((x,i)=>`<li style="--i:${i}"><span class="mono">${esc(x.s)}</span><b>${esc(x.h)}</b>${x.d?`<span style="font-size:14px;color:var(--muted)">${esc(x.d)}</span>`:''}${x.u?` <a href="${esc(x.u)}" target="_blank" rel="noopener">Open ↗</a>`:''}</li>`).join('')}</ul>`:`<p class="bn" style="font-style:italic">Nothing documented under this heading yet.</p>`}`}
+function select(p){sel=p==='all'||p===sel?null:p;
+ $$('.part,.lbl').forEach(g=>g.classList.toggle('on',g.dataset.p===sel));palm.classList.toggle('dim',!!sel);
+ $$('#pbtns .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===(sel||'all'))));
+ if(sel){const[ax,ay]=LBL[sel],s=1.22;zoom.style.transform=`translate(${Math.max(420-420*s,Math.min(0,210-ax*s))}px,${Math.max(640-640*s,Math.min(0,320-ay*s))}px) scale(${s})`}else zoom.style.transform='';
+ if(sel&&!listFor(sel,tab).length)tab=TABS.map(t=>t[0]).find(t=>listFor(sel,t).length)||'tech';renderPanel()}
+palm.addEventListener('click',e=>{const g=e.target.closest('.part');if(g)select(g.dataset.p)});
+$('#pbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.p)});
+$('#panel').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;renderPanel()}const g=e.target.closest('[data-go]');if(g)select(g.dataset.go)});
+renderPanel();
+
+/* products */
+const IC={bottle:'<rect x="38" y="30" width="20" height="10" rx="2"/><path d="M36 40h24l4 12v34a4 4 0 01-4 4H36a4 4 0 01-4-4V52z"/><path d="M32 62h32" />',
+jar:'<rect x="30" y="30" width="36" height="8" rx="2"/><rect x="28" y="38" width="40" height="50" rx="8"/><circle cx="42" cy="60" r="6"/><circle cx="54" cy="70" r="6"/>',
+bar:'<rect x="20" y="44" width="56" height="22" rx="6"/><path d="M30 44v22M40 44v22M50 44v22M60 44v22"/>',
+leather:'<path d="M24 34h48v8H24zM24 46h48v8H24zM24 58h48v8H24z"/><path d="M72 34c6 4 6 28 0 32"/>',
+glass:'<path d="M30 30h36l-5 58H35z"/><path d="M32 46h32"/><circle cx="56" cy="38" r="3"/>',
+snack:'<circle cx="34" cy="48" r="10"/><circle cx="58" cy="44" r="12"/><circle cx="46" cy="68" r="11"/>',
+sack:'<path d="M32 30h32l-4 8c8 6 12 20 10 36-1 10-8 16-22 16s-21-6-22-16c-2-16 2-30 10-36z"/><path d="M38 62h20M40 70h16"/>',
+bowl:'<path d="M20 52h56c0 18-12 30-28 30S20 70 20 52z"/><path d="M30 52c2-8 10-12 18-12s16 4 18 12"/>'};
+$('#prods').innerHTML=TECH.map(x=>`<article class="prod tilt"><div class="pic">${x.img?`<img src="img/${x.img}.webp" alt="" loading="lazy">`:`<svg viewBox="0 0 96 96" fill="none" stroke="#D7D0B9" stroke-width="2.2" stroke-linejoin="round"><g class="fl">${IC[x.ic]}</g></svg>`}</div><div class="tx"><span class="mono">From the ${PARTS[x.p].n.toLowerCase()}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></article>`).join('');
+$('#pats').innerHTML=PATS.map(x=>`<div class="pat"><span class="mono" style="color:var(--cu)">Patent filed</span><h3>${esc(x.t)}</h3><p>${esc(x.d)} <a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:var(--cu)">Record ↗</a></p></div>`).join('')+`<div class="pat"><span class="mono" style="color:var(--cu)">RKVY project</span><div class="big">₹2.06 crore</div><p>Palmyrah processing pilot plant for demonstration and training, for tribal empowerment in the agency area of East Godavari district.</p></div>`;
+
+/* ================= publications ================= */
+const years=[];for(let y=2001;y<=2025;y++)years.push(y);
+const types=['All','Journal','Book chapter','Conference','Article'];
+let fy=null,ftp='All',showAll=false;
+const maxN=Math.max(...years.map(y=>PUBS.filter(p=>p.y===y).length));
+$('#hist').innerHTML=years.map(y=>{const n=PUBS.filter(p=>p.y===y).length;return`<button data-y="${y}" aria-pressed="false" aria-label="${y}: ${n} items" data-h="${n?Math.max(6,n/maxN*100):2}"></button>`}).join('');
+$('#hy').innerHTML='<span>2001</span><span>2013</span><span>2025</span>';
+$('#ft').innerHTML=types.map(t=>`<button class="chip" data-ty="${t}" aria-pressed="${t==='All'}">${t}</button>`).join('');
+function renderPubs(){const q=$('#q').value.trim().toLowerCase();
+ const L=PUBS.filter(p=>(!fy||p.y===fy)&&(ftp==='All'||p.ty===ftp)&&(!q||(p.t+' '+p.v).toLowerCase().includes(q))).sort((a,b)=>b.y-a.y||(b.c||0)-(a.c||0));
+ const S=showAll||q||fy?L:L.slice(0,12);
+ $('#plist').innerHTML=S.length?S.map(p=>`<li><span class="mono">${p.y}</span><div><a class="t" href="${esc(link(p))}" target="_blank" rel="noopener">${esc(p.t)}</a><p>${esc(p.ty)} · ${esc(p.v)}${p.c?`<span class="cit">${p.c} citations</span>`:''}</p></div></li>`).join(''):`<li><span></span><p>No publications match.</p></li>`;
+ $('#pc').textContent=`Showing ${S.length} of ${L.length}`+(fy?` from ${fy}`:'');
+ $('#pmore').style.display=S.length<L.length?'':'none';
+ $$('#hist button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.y===fy)))}
+$('#hist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fy=+b.dataset.y===fy?null:+b.dataset.y;renderPubs()}});
+$('#ft').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ftp=b.dataset.ty;$$('#ft .chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));renderPubs()}});
+$('#q').addEventListener('input',renderPubs);$('#pmore').onclick=()=>{showAll=true;renderPubs()};
+renderPubs();
+
+/* ================= journey ================= */
+$('#edu').innerHTML=EDU.map(e=>`<article><span class="mono">${esc(e.m)}</span><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p></article>`).join('');
+$('#tl').insertAdjacentHTML('beforeend',JOURNEY.map(j=>`<div class="ms"><div class="yr">${j.y}</div><h3>${esc(j.t)}</h3><p>${esc(j.d)}</p></div>`).join(''));
+const ioJ=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('act',e.isIntersecting)),{rootMargin:'-35% 0px -45% 0px'});$$('.ms').forEach(m=>ioJ.observe(m));
+
+/* ================= map ================= */
+const GEO={"asia":[{"n":"Thailand","d":"M522,263.3L521.1,262.1L518.8,259.5L516.5,257L515.4,255.4L515.1,255L515,254.4L515.6,252.7L515.3,251L514.2,248.7L513.7,247.3L513.8,246.7L513.3,246.5L512,246.6L510.8,245.6L509.6,243.3L509.5,242.9L509.9,242.9L511.3,243.3L511.9,243.3L512.9,242.7L514.5,242.2L515.4,242L515.7,241.7L515.9,241.2L515.1,236L515.2,234.9L516.7,232.7L516.5,230.4L517,227.1L518.6,224.9L519.9,223.9L520.3,222.3L520.8,221.9L521.8,222.1L522,222.1L522,263.3Z"},{"n":"Sri Lanka","d":"M217.6,392L216.5,392.2L215.7,391.1L215.5,390.6L215.7,390.3L215.9,390.1L216.2,390.1L216.6,391.2ZM216,401.7L216.5,403L215.1,402.1L214.2,401.4L213.8,400.8L215.7,401.5ZM217.8,389L219.4,389L221.1,389L222.3,389.2L224.4,391.8L230,396.4L233.1,401.2L233.3,402.2L233.7,403L234.5,403.3L235.1,403.7L238.1,408.3L238.5,409.2L238.4,410.2L238.6,410.9L239.5,411.3L240.4,411.4L241.1,412.1L241.9,415.7L241.9,416.9L242.1,417.4L246,423L246.2,423.7L246.2,424.2L246.3,424.7L247,425.6L248.2,428.3L248.8,428.9L249.5,431.3L249.6,435.8L249.3,437.8L248.6,440.2L247.7,442.6L246.8,444.3L245.5,445.8L241.2,448.9L240,449.5L234.3,451.4L230.2,453.2L226.4,453.7L222.6,452.8L219.7,450.3L218.2,446.8L217.2,443.1L215.7,439L214.6,426.3L214,422.8L213.1,418.2L213.3,416.3L213.9,414.4L213.9,418.5L214.4,419L214.8,418.5L215.3,414.3L215.6,412.5L217.1,407.8L217.1,406.9L216.8,405.1L216.9,404.3L219.2,401L219.7,399.1L220,397.1L219.9,395L219.5,392.9L221.4,393.6L222.4,394.3L223.4,394.8L224.3,394.5L225.2,394.5L224.6,393.4L222.4,392.3L218.8,391.7L217.7,390.8L217.3,390.1L217.5,389.3Z"},{"n":"Pakistan","d":"M118.7,-2L119.5,-1.3L121.2,-0.4L122.2,-0.1L122.5,0.1L122.9,1.2L123,2.3L122.6,3.2L123.3,3.9L125.5,3.8L127.3,4.1L128.1,3.8L128.5,4.1L128.2,6.6L128.5,8.1L128.9,8.5L130.7,9.1L134,9L136,9.7L138.1,10.5L139.3,11.4L139.8,12.1L139.7,13.2L138.4,14.4L136.5,15L135.4,15.3L129.8,17.6L128.1,18.6L126.7,19.8L126.2,20.7L126,21.6L127.2,24.7L127.4,25.7L126.4,29.2L126.1,30.4L126.5,31.3L127.6,31.6L127.9,32.4L128.1,33L125.9,34.2L123.8,35.3L123.1,35.3L121.1,37.4L117.5,41.6L115.7,43L115.6,43.7L115.4,44.4L116.2,45.6L116.3,46.6L115.5,47.6L114.2,48.8L111.7,49.8L108.5,50.8L107,51.4L106,54.1L105,56.9L104.5,57.9L102.8,61L99.8,65.6L99,66.6L94.4,68.8L89.6,71.3L88.7,72.2L87.8,74.4L86.9,76.8L86,78.1L83,80.9L82,83.1L81.7,84.5L79.1,85.3L76.2,86L72,86.3L70.2,86.7L65,88.7L63.7,88.8L62.7,88.4L61.9,87.7L61.2,86.6L60.8,84.9L59.9,84.2L58.5,83.5L57.1,83.5L55.7,84.2L54.4,85L53.6,85.6L52.8,86.4L51.2,89L48.6,92.7L45.7,95.4L44.7,96.2L44,96.8L43.1,97.7L42.5,98.6L41.8,101.4L41.5,103.9L41.6,104.5L42.1,105L43.6,105.7L45.9,106.9L48.8,107.6L51.3,107.7L52.3,108.2L52.8,108.9L52.9,109.5L52.8,111.6L52.6,113.8L51.6,116.2L51.7,117.6L52,118.9L54.7,122.3L55.8,122.7L57.8,122.8L58.8,122.7L59.9,122.4L60.7,122.6L61.2,123L61.3,123.7L61.3,127.1L62.1,128.6L63.7,130.7L65.1,133.1L66.3,136L67.4,138.3L67.9,139.4L67.1,140L66.7,140.6L66.6,141.4L66.8,142.2L66.6,142.8L67.2,143.5L67.9,143.8L67.9,144.3L66.8,144.9L65.9,144.9L65.2,145.2L63.8,146.6L63.2,146.8L62.4,147L61.4,146.8L60.1,146.3L59.6,145.4L59.8,144.5L59.5,144L58.6,144.1L55.2,145L52,146.1L51.4,146.9L50.7,147.7L49.2,148.1L47.1,148.2L45.6,148.1L44.2,147.2L42.9,146.4L41,146.4L37.5,146.5L35.5,146.5L34.4,146.2L33.3,146.4L31.9,146.1L31.3,146.5L30.7,146.5L30.2,145.8L29.9,145.7L29.5,145.8L29.2,146.1L29,146.5L28.9,151.6L26.6,151.5L25,151.5L23.2,151.8L21.5,152.2L20.7,152.6L19.5,153.4L19.3,154.4L18.7,155.1L17.9,154L17.4,153.5L16.8,153.9L16,153.8L14.4,152.6L13.7,153.9L11.2,154.1L10.9,153.2L10.8,152.3L9.5,153L8.4,152L8,150.7L7.6,150.3L7.2,149.9L6.1,149.4L5.2,148L5.1,146.6L4.9,144.8L2.9,138.3L1.7,137.7L-2,137L-2,28.7L-2,28.7L-1.3,28.4L0.5,28.5L2,29.5L4.8,29.9L7.6,29.6L10,28.9L11.1,28.3L12.4,27.8L12.3,27.2L10.8,26.7L10,25.9L9.7,25L10.5,24.5L12.4,24.3L17.1,22.2L18.9,20.8L19.5,20.1L20.4,20L22.1,20.7L24.2,20.9L25.5,20.2L26.8,20.1L28.1,20.8L28.7,21.7L29.9,22.7L31.4,22.9L33.1,22.4L34.9,21.2L36.7,19.5L38.3,17.8L37.8,12.6L37.6,9.5L38.4,7.9L39.6,6.9L40.4,5.3L40.3,4L41.2,2.8L41.9,-0.3L43.1,-1.1L45.3,-1.6L49,-1.9L49.2,-2L118.7,-2Z"},{"n":"Nepal","d":"M354.1,86L354.8,86.5L354.9,87.2L354.8,88.1L354,89.9L353.4,91.1L352.6,93.8L352,98.4L352.2,99.2L354.1,101.9L354.9,103.9L355,105.3L354.1,107.6L353.2,110.2L352.7,110.8L352.2,111L349.7,110.1L348,110.2L346.1,110.7L344.1,110.6L342.4,110.3L340.3,111.4L338.3,110.8L337,110.2L336.1,108.3L335.7,108.1L331.5,110L330.5,110.1L327.8,109.1L325.6,108.1L324.9,107.8L322.7,107.4L320.9,107.2L318.8,106.5L316.3,107.4L315.3,107.3L314.3,106.7L313.8,105.5L313.7,104.3L312.8,103.5L311.5,103.3L309.6,104L306.9,105L306,104.8L305.2,104.6L304.9,104.3L304.4,103.2L304,103L303.4,102.9L302.3,102.7L300.9,101.9L296.7,100L296.1,99.1L296.1,97.2L295.9,96.4L295.4,95.6L293.2,94.8L289,93.5L286.7,92.4L285.5,92.9L283.4,93.4L282.3,94.3L280.9,94L277.6,93L275.9,92.8L274.8,93.2L274.6,93.8L273.2,94.4L272,93.9L269.5,93.2L267.3,92.8L263.9,91.9L263.6,90.6L263,89.3L262.2,89.1L259.2,89.4L256.4,88L253.5,86.1L252.2,85.5L251.4,85.3L250.7,85.5L249.9,86L249.1,86.1L247.6,85.3L245.5,84.2L243,82.8L240.1,80.9L238.9,79.8L238.3,79L237.7,78.2L235.1,77L233.1,76L230.7,74.8L230.2,74.6L229.3,73.9L227.9,73L226.7,72.7L226.4,73.2L226.1,73.7L225.1,73.6L223.5,72.7L221.8,71.7L220.6,70.8L219.2,69.9L218.9,69.3L219.5,67.2L220.3,65.4L220.9,65L222,63.8L222.4,61.8L222.3,60L223.4,57.5L224.8,54.9L227.3,52L228.4,51.1L229.6,50.4L231.8,48.3L232.3,48L233.3,47.4L234.3,47.3L235,47.6L235.8,48.7L236.7,49.7L237.8,49.6L239.1,48.8L241.8,44.7L245.6,43.8L249.2,44.3L252.3,44.8L253.3,46.2L253.9,47.7L254.3,48.4L255.3,49.2L259.8,51.3L262.4,53.2L265.9,55.6L268.6,56.7L271,56.8L272.3,57.8L274.3,59.7L276.1,62L278.2,64L279.6,63.9L281.6,63.3L284.1,62.4L285.5,62.8L286.9,63.4L287.3,64.5L288.1,66.5L289,68.6L290.4,69.3L292.1,70.4L293,71.3L296.1,72.8L296.5,73.4L297.1,73.9L297.9,74.2L298.5,74.5L299.5,74.6L303.1,73.6L304,73.8L304.6,73.9L304.6,74.3L304,75.7L303.4,77.6L304,78.6L305.5,79L308.8,79.2L313.3,79.2L314.7,80.2L316,81.6L317.4,84L317.9,85.1L318.6,85.4L319.8,85L320,83.9L320,82.5L321,81.9L321.7,82.3L322.4,83.5L324.2,84.6L325.6,85.1L326.9,84.9L327.4,84.5L328,82.4L329,82.1L330.3,82.3L330.8,82.7L331.3,83.5L332.8,83.9L334.4,84.4L335.9,85.1L337.8,86.6L340.4,86.9L343.3,86.8L344.8,86.9L345.9,87L347,86.9L349.9,85.8L351.1,85.7L352.6,85.8Z"},{"n":"Indonesia","d":"M477,472L476.9,471.9L476.1,470.1L473.2,464.9L473.4,463.9L473.8,462.8L473.8,461.9L473.4,461L473.5,460.2L474.4,459.7L476.3,459.1L478.4,459.2L480.2,459.5L482,459.9L483.8,461.1L486.9,463.8L488.7,464.8L490.7,465.2L494.7,465.8L494.7,465.8L496.8,466L500.6,465.1L502.7,465.2L504.6,465.8L506.4,466.2L510.8,465.7L511.6,465.9L512.4,466.2L513.1,466.8L515.1,469L518.5,471.7L518.6,472L477,472ZM475.8,456L475.4,456.5L474.4,456.3L473.4,454.8L473.7,454.5L474.4,454.6L475.7,455L475.8,455.5Z"},{"n":"India","d":"M203.4,-2L203.4,-1.8L203,-0.9L203.1,-0.4L203.7,0L204.7,0.9L204.8,2.3L204.7,3.2L205.1,4L205.2,5L204.9,7.3L205,8.3L205,8.4L204.1,8.4L203.4,8.8L202.4,10.3L201.2,10.7L199.9,10.8L198.6,9.9L197.4,8.9L197.1,8.4L196.9,7.4L196.3,6.8L195.1,7.1L193.3,7.2L191.5,7.4L191.1,7.6L191,8.1L191.5,8.9L191.9,10.1L192.1,11.7L192.7,12.8L192.9,13.2L195.9,16.4L196.7,17.1L196.8,17.5L196.6,18.7L196.1,20L196.2,21.1L197.1,22.3L198,23.2L197.2,24.3L196.7,25.6L197.3,26.2L197,28.1L197.2,28.5L197.8,28.6L198.7,28.5L199.6,28L200.4,27.9L200.8,28L201.5,26.6L202,26.4L203.1,26.8L205.2,29.5L207,31.8L207.5,32.2L207.8,32.5L209.6,33.7L210.8,34.4L212.4,34.1L214.6,34.1L215.9,34.8L216.6,35.3L216.7,35.4L216.8,35.4L219.4,37.2L220.6,37.1L221.3,37.6L221.5,38.8L221.2,40.2L221.3,40.8L222.4,40.9L224.9,41.8L227.2,42.5L228.3,42.8L229.5,43.4L230.6,44.3L232.7,45.5L234.6,46.4L235,47.6L234.3,47.3L233.3,47.4L232.3,48L231.8,48.3L229.6,50.4L228.4,51.1L227.3,52L224.8,54.9L223.4,57.5L222.3,60L222.4,61.8L222,63.8L220.9,65L220.3,65.4L219.5,67.2L218.9,69.3L219.2,69.9L220.6,70.8L221.8,71.7L223.5,72.7L225.1,73.6L226.1,73.7L226.4,73.2L226.7,72.7L227.9,73L229.3,73.9L230.2,74.6L230.7,74.8L233.1,76L235.1,77L237.7,78.2L238.3,79L238.9,79.8L240.1,80.9L243,82.8L245.5,84.2L247.6,85.3L249.1,86.1L249.9,86L250.7,85.5L251.4,85.3L252.2,85.5L253.5,86.1L256.4,88L259.2,89.4L262.2,89.1L263,89.3L263.6,90.6L263.9,91.9L267.3,92.8L269.5,93.2L272,93.9L273.2,94.4L274.6,93.8L274.8,93.2L275.9,92.8L277.6,93L280.9,94L282.3,94.3L283.4,93.4L285.5,92.9L286.7,92.4L289,93.5L293.2,94.8L295.4,95.6L295.9,96.4L296.1,97.2L296.1,99.1L296.7,100L300.9,101.9L302.3,102.7L303.4,102.9L304,103L304.4,103.2L304.9,104.3L305.2,104.6L306,104.8L306.9,105L309.6,104L311.5,103.3L312.8,103.5L313.7,104.3L313.8,105.5L314.3,106.7L315.3,107.3L316.3,107.4L318.8,106.5L320.9,107.2L322.7,107.4L324.9,107.8L325.6,108.1L327.8,109.1L330.5,110.1L331.5,110L335.7,108.1L336.1,108.3L337,110.2L338.3,110.8L340.3,111.4L342.4,110.3L344.1,110.6L346.1,110.7L348,110.2L349.7,110.1L352.2,111L352.7,110.8L353.2,110.2L354.1,107.6L355,105.3L354.9,103.9L354.1,101.9L352.2,99.2L352,98.4L352.6,93.8L353.4,91.1L354,89.9L354.8,88.1L354.9,87.2L354.8,86.5L354.1,86L353.9,85.5L354.1,85L354.6,84.7L356.9,84.4L359.4,83.7L360.4,83.3L361.2,82.9L361.9,82.3L362.7,82.3L365,83.2L365.7,83.7L366.2,85.4L366.5,86.1L366.2,87.8L364.8,91.9L365.1,93.4L366.2,94.5L367.2,95.3L367.1,95.7L365,97L364.7,97.7L365.1,98.4L365.9,99L366.3,99.6L366.6,101.3L367.7,101.8L369.7,102.9L371.5,103.7L374.6,103.2L375.5,103.5L377,104L378.2,104.1L378.8,104.4L379.3,104.6L379.2,105L379.3,105.4L381,105.4L381.9,105.6L384.8,105.3L387.8,104.8L389.2,103.2L389.9,103.1L391.6,102.5L393.3,103.1L395.2,104.1L396.2,104.3L398.2,104.5L400.2,104.4L404.8,104L407.4,104.2L409.8,102.9L410.2,102.9L411.3,103.9L413.9,104L415.2,103.5L416.7,103.1L417.7,103L418.4,103L419.3,103.1L420.2,102.7L420.6,102.1L420.5,101.1L419.9,100L419.3,99.3L419.2,99L419.4,98.2L419.9,97.1L420.8,95.8L420.1,94.5L419.2,93.1L418.5,92.9L416.8,93.3L415,93.2L413.6,92.4L412.5,91.3L412.3,90.4L412.6,89.3L413.1,88.3L413.2,87.9L414.5,87.9L416.4,88.1L417.9,88.4L419,88.4L421.1,87.1L422,87L423.1,86.8L423.5,86.5L423.9,86.7L425.1,86.9L426.3,86.8L427.4,86.5L428.5,85.9L430.5,84.7L430.9,84.1L430.9,83.5L430.5,83L430.2,82.8L430.3,82.3L431.1,81.4L434.2,80L436.7,78.4L438.1,77.1L438.8,75.6L439.6,74L440.4,73.3L442.2,72.9L447.3,72.3L448.9,71.6L451.3,70.4L452.5,69.4L453.1,68.7L453.2,67.8L454.8,67.5L456.1,66.1L457.8,64.7L460.7,63.5L463.3,61.8L464.2,62.1L465.2,62.9L465.7,63.7L465.8,64.1L469.1,64.7L469.7,64.6L472.1,65.3L474.4,66.3L475.6,66.5L476.2,66.5L476.7,66.2L477.3,65.4L477.9,64.8L478.4,64.6L478.3,63.6L481.6,61.8L484.5,60.5L487.1,59.6L487.8,60L488.6,60.7L489.7,62.5L490.4,63L492.1,62.7L492.4,62.9L492.1,63.6L491,64.4L489.5,65.1L488.5,65.7L488.8,67.7L488.8,68.4L489.2,68.6L492.3,66.7L493.8,66.2L494.3,66.7L494.4,67.8L495.7,69.9L496.2,71L493.1,73.7L492,75.1L492,75.5L492,76L491.1,76.7L491.2,77L491.8,77.4L492.6,77.7L493,77.7L493.6,77L496.5,76.1L497.4,76.3L499.4,77.7L500.4,77.8L502.9,78.2L504.5,77.7L505.7,78.2L508.1,79.9L508.6,80.2L508.4,81.3L508.3,82.4L508.9,83.4L509,84.2L508.9,84.9L508.4,85.4L507,85.7L505.9,86.6L504,87.9L502.6,88.9L501.6,89.9L501.1,90.8L501.3,92L501.6,93.3L504.9,97.9L504.9,98.7L503.8,98.9L502.5,98.4L501.2,97.7L499.9,95.7L498.7,95.1L497.6,95L491,96L489.7,96.3L487.5,97L486,98.5L484.9,99.9L483.7,100.4L482,101.5L477.5,104.7L474.8,106.1L473.1,106.7L471.8,107.4L471.2,108.6L470.7,109.5L470.5,111.6L470.8,114.2L471.5,115.9L471.8,116.2L471.9,116.7L471.2,117.6L470.3,118.4L469.9,118.9L469.5,121.3L468.8,122.4L467.4,124.2L466.1,125.5L464.1,126.5L463.3,127.3L462.6,128.8L462.2,130.1L462.2,130.6L462.4,131L463.2,131.4L464.2,131.9L464.7,132.5L464.8,133.4L464.1,135.3L462.7,138.1L461.2,140.3L459.6,142.3L459.2,143L457.8,145.6L456.6,149.1L455.8,151.4L455.1,153L454.2,153.1L453.1,152.6L450.5,151.9L448.8,151.4L447.6,150.9L446.7,150.9L445.6,151.2L444.4,151.4L443.7,151.2L442.1,149.7L441.6,149.9L441.3,150.6L442.4,154.8L443.1,156.3L443,158.9L442.7,162L442.3,165.5L442,166.3L441.3,167.2L440.4,167.5L439.5,167.1L438.9,167.2L438.7,167.8L438.9,169.3L438,171L437.4,172.5L437.6,173.9L437.9,175.3L438.9,178.5L438.9,179.6L438.7,180.7L438.1,181.1L437.3,181L436.9,181.4L436.5,182.1L435.6,184.4L434.6,184.7L433.7,184.4L432.3,182.8L431.4,182.3L430.9,182.3L430.7,182.8L430.3,183.7L429.9,184.3L429,184.9L428.8,183.7L428.3,177.6L427.9,175.7L427.6,173L427.2,172.2L426.6,170.7L425.9,169.5L425.4,168.9L425.1,166.6L425,163.7L425,162.3L424.2,159.5L423.5,156.3L422.5,156.4L421.9,155.6L421.5,155.6L420.1,156.4L419,156.1L418.2,156.2L418.2,157.7L418.3,159.3L418,159.8L415.8,161.7L415.3,162.9L415.3,164.2L415.6,165.9L415.2,166.9L414.2,167.7L413,168.1L411.9,167.9L411.2,167.2L410.5,165.4L409.9,164.4L409.3,164.1L408.8,164.4L408.7,165.5L408.7,166.5L408.6,166.6L408.3,166.4L407.9,166L406.9,161.5L405.4,158L405.3,156.7L405.8,154.9L406.4,152.3L408.2,150.7L408.4,150L408.7,149.4L409.2,149.3L411.4,149.4L412.2,149.2L412.8,148.4L413.8,147.8L414.8,147.5L415.6,147.4L416.8,148L417.3,147.7L417.7,146.6L418.2,145.5L418.5,145L419.4,144.8L420.5,144.7L420.8,144.5L421.1,144.1L421.3,142.7L422.7,139.5L423.2,138L423.2,137.8L423.2,136.2L423.6,136L425.8,136.7L426.8,136.7L427.3,136.4L427.5,135.8L427.2,135.1L425.6,133.9L422.8,132.3L420.2,131.4L415.4,131.5L410.6,131.8L409.2,131.6L407.5,131.2L403.2,131.3L398.1,131.5L396.1,131.4L395.1,131.4L393.2,131.6L390,131.1L387.8,130.5L385.9,129.9L383.6,129.3L383,129.3L382.7,129.1L382.5,128.6L382.4,127.9L382.9,124.8L382.5,120.1L382.8,118.4L381,114.6L380.3,113.8L379.4,113.8L378.8,114.3L378.7,115.2L379,116.2L378.2,117.3L376.9,117.7L375.2,117.3L373.9,116.8L372.1,115.6L370.9,114L370.8,112.3L370.2,111.1L369.4,110.5L368.8,110.4L368.2,110.5L367.7,111.1L368.2,111.8L368.7,112.6L368.5,113.2L368,113.3L367.3,113L366.2,113.2L365,112.7L364.4,112.7L363.7,112.5L363.7,111.5L362.7,110.2L361,108.7L359.3,107.8L358.4,107.9L358.1,109L358.1,109.3L358.7,109.5L359.6,110.1L359.8,110.7L359.6,111.2L358.6,112.2L357.8,113.1L356.2,114.4L354.8,116L354.5,117.1L353.9,118.2L353.7,119.3L354,120.1L354.8,120.6L356.5,121L358.4,122.5L359.8,124.6L360.7,125.2L362.2,125.9L365.1,126L365.6,126.6L366,128.1L366.6,128.6L368.1,129.3L368.2,129.8L367.9,130.5L367.2,130.9L366,131.2L364.8,131.4L363.6,131.2L361.9,131L359.9,131L358.5,134.8L357.5,136.2L356.9,136.2L355.4,135.5L354.8,135.6L353,139L352.8,139.8L352.6,140.4L353.6,141.8L354.7,142.8L356,143.2L357,142.9L357.9,143.4L358.9,144.4L360.6,145.2L363,145.5L364.4,146.4L364.5,147.1L364.5,147.8L364.2,149.8L364,150.9L362.7,153.9L361.8,156.4L362.2,157.7L362.6,158.1L362.9,158.5L363.9,159.5L364.7,160.4L364.1,162.8L364.4,163.5L365.8,163.9L367.3,164.2L367.9,164.6L366.5,167.1L366.8,168.8L367.4,170.4L367.7,173L367.8,173.3L367.7,173.9L368.6,175.9L369.8,179.9L370,181.4L369.9,183L369.5,185.6L368.2,185.5L369.4,187.3L369.7,188.6L369.9,190.3L368.5,190.5L367.5,190.3L366.6,188.8L366.2,190.2L364.8,191.5L364.2,190.8L363.9,190.2L363.9,189L364.7,184.4L364.5,183.9L364.1,183.6L363.3,183.4L363,182.5L361.8,187.3L362.3,189.3L362.1,190.2L359.8,191L357.4,189.2L357.1,188.6L356.9,189.6L356.5,190.8L354.3,190.6L353.2,189.7L353.9,188L355.3,184L355.5,182.2L353.7,180.9L352.2,180.1L351.2,178.2L351.6,180.2L352.5,180.9L353.7,181.4L354.9,182.5L354,183.7L353.1,184.5L351.4,187.4L349.3,189.1L346.8,190.3L338.9,192.2L337.2,192.9L334.7,195.2L333.1,197.3L332.8,199.5L333.7,201.9L334.5,205.6L335.1,206.3L334.2,207.7L332.7,209.1L331.5,211L331.6,212.1L331.3,212.8L327.1,215.2L326.2,216.6L325,218L323.7,217.2L322.8,217.2L324,218.3L323.8,219L323.4,219.4L322.3,219.8L316.2,221.6L311.6,223.2L310.2,223.1L310.5,222.6L311.3,222.2L311.3,220.3L310.4,219.9L309.6,219.8L306.1,222.1L304.7,224.4L305,224.9L305.8,224.7L308.1,223.5L309.3,223.8L309.3,224.3L305.7,226.3L298.1,232.7L297.7,234L296.7,235.4L295.4,236.8L292.9,240L288.2,244.9L286.9,246.7L279.4,250.4L278,251.6L274.9,255.2L271.7,258.2L268,260.6L261.6,263.8L257.6,266.8L256.4,268.7L256.3,269.5L256.7,270.4L257.5,271.3L257.6,272L257.3,273.3L257.1,274L256,275.8L254,277L247.6,279.6L246.8,279.5L241.6,279L239.7,279.5L238.9,280.7L237.1,285.8L235.4,287.1L234.7,288.4L234.5,289.2L233.4,289.2L232.6,288.8L231.9,289.1L231.2,287.4L229.9,287L228.9,286.9L224.5,288.6L223,290L219.8,296.5L218.9,300.7L219.7,305.3L220.8,309L221.1,310.7L220.9,312.9L220.3,313.9L220,315.2L220.4,317.7L221.8,321.1L222.1,322.5L222.2,324L223.2,327.3L222.5,326.8L222,325.3L220.7,323.5L219.1,325.3L220,326.6L222.9,328.1L223.8,329.4L221.9,340.7L220.4,344.7L218.7,347.3L217.7,348.3L215.7,352.4L214.2,357.4L213.9,359.4L214.6,361.5L213.9,362.8L212.9,363.8L214.7,363.4L215.3,364.5L215.5,365.7L215.6,372.9L215.4,380.4L214,380.7L212.5,380.8L211.2,380.6L210.2,380.3L207.8,380.7L206.6,381.5L205.5,382.9L205.6,385.2L201.2,391.1L200.3,393.1L199.9,395L200.5,396L201.6,397L203.1,397.4L205.9,397.8L207.3,398.4L208.2,399.3L204.9,398.3L200.9,398.1L191.6,400.8L189.1,402.8L187.7,404.4L186.8,408.2L186.6,410.8L185.5,412.9L180.7,416.2L177.6,417.2L176.4,418L172.8,416.9L168.8,414.1L167.2,412.5L161.3,405.1L160.2,404.2L159.1,401.1L158.9,399.9L158.6,399.4L158,399.1L157.7,398.6L156.4,395L155.9,391.2L155,387L155.7,387.3L156.7,388.7L157.2,390.7L157.3,393.5L158,393.8L158.7,393.6L156.8,387.1L155.1,385.5L154.7,385.4L154.3,384.4L154.2,383.1L154.3,382.4L153.1,380.3L152.6,379.1L149.7,372.6L148.3,368.1L146.4,363L145,361.2L143,357.2L141.3,355.4L139.5,353L138,351.9L137.5,351.3L133.2,342.8L132,338.1L130.9,335.9L130.4,334.2L128.8,327L128.8,325.7L128.7,324.3L127.6,321.2L125.8,317.9L125.2,315.9L125.3,315.1L124.1,311.9L123.8,310.4L123,309L122.1,307.8L121.2,306.8L118.9,303.6L118.1,302.8L116.6,300.7L115.5,296.8L114.1,295.3L116.3,295.3L115,293.8L114.3,292.9L113.6,292.3L114.6,290.9L113,290.9L112.1,290L110.8,287.3L108.6,284.3L108.2,282.6L106.3,277.5L104.7,265L103.1,259.5L103.2,258L101.4,253.2L100.5,250L100.2,247.3L99.7,245.5L99.3,242L98.5,240.8L98.5,240.1L98.9,238.5L100.3,236.1L100.8,234.5L100.2,232.3L98.9,234.6L97.9,235.3L97.3,233.5L97.3,231.2L97.2,230.6L97.5,229.8L100.5,230.2L97.1,228.8L96.7,227.9L96.5,227.3L97.3,226.1L96.1,225.2L95.6,222.2L95.2,221.5L95.1,220.9L95.7,216.8L98.6,208.6L98.9,206.8L98.6,204.2L98,202.1L97.7,199.9L97.5,199.3L96.5,199.1L95.5,198.3L94.4,195L95.4,194L96.2,193.4L95.1,193.6L94.2,193.6L95.9,192L97.4,190.9L101,189.6L102.5,188.7L100.3,189.5L98,189.8L93,189.6L93.8,186.6L94.7,185.5L95.6,185L94.2,185.2L92.6,184.9L93.2,181.8L94.4,181.2L95.7,181L97.4,180.6L95.6,180.1L93.8,179.8L91.5,180.4L89.5,180L86.9,180L88,180.4L89,181.4L88.5,183L88,184.1L86.6,184.8L85.5,185.9L85.1,186.8L84.5,187.5L85.6,188L86.8,188.3L87.4,189.1L88.2,190.2L88.1,192.4L85.2,197.5L84.2,198.7L76.7,201.8L73.8,203.5L67.5,205.7L65.1,206.1L62.4,205.6L58.4,204L52.5,199.7L50.9,198.3L46.1,192.8L42.7,189.9L40,187.2L36.8,184.6L33.7,181.2L33.1,179.6L33.2,178.1L34.4,177.2L35.7,177.5L36.8,178.9L37.5,179.5L38.2,179.7L42.8,177.7L44.5,177.7L45.7,176.7L47.3,176.9L50.4,175.3L51.7,175.2L53.3,174.9L55.8,170.8L57.7,168.3L58.9,167.7L58.9,167.1L58.6,166.2L57.6,166.4L57,167.2L56.5,168.2L56,168.7L54.6,168.2L53.5,168.3L52.3,168.6L47.8,170.1L45.9,171.5L44.7,171.8L37.5,170.3L30.5,166.9L27.5,164.6L25.6,161.6L23.8,158.1L24.4,157.2L27.3,155.1L29.8,153.5L27.6,154.2L25.1,155.2L23.9,155.9L22.6,157.4L20.7,157.7L20,155.5L19.5,153.4L19.5,153.4L20.7,152.6L21.5,152.2L23.2,151.8L25,151.5L26.6,151.5L28.9,151.6L29,146.5L29.2,146.1L29.5,145.8L29.9,145.7L30.2,145.8L30.7,146.5L31.3,146.5L31.9,146.1L33.3,146.4L34.4,146.2L35.5,146.5L37.5,146.5L41,146.4L42.9,146.4L44.2,147.2L45.6,148.1L47.1,148.2L49.2,148.1L50.7,147.7L51.4,146.9L52,146.1L55.2,145L58.6,144.1L59.5,144L59.8,144.5L59.6,145.4L60.1,146.3L61.4,146.8L62.4,147L63.2,146.8L63.8,146.6L65.2,145.2L65.9,144.9L66.8,144.9L67.9,144.3L67.9,143.8L67.2,143.5L66.6,142.8L66.8,142.2L66.6,141.4L66.7,140.6L67.1,140L67.9,139.4L67.4,138.3L66.3,136L65.1,133.1L63.7,130.7L62.1,128.6L61.3,127.1L61.3,123.7L61.2,123L60.7,122.6L59.9,122.4L58.8,122.7L57.8,122.8L55.8,122.7L54.7,122.3L52,118.9L51.7,117.6L51.6,116.2L52.6,113.8L52.8,111.6L52.9,109.5L52.8,108.9L52.3,108.2L51.3,107.7L48.8,107.6L45.9,106.9L43.6,105.7L42.1,105L41.6,104.5L41.5,103.9L41.8,101.4L42.5,98.6L43.1,97.7L44,96.8L44.7,96.2L45.7,95.4L48.6,92.7L51.2,89L52.8,86.4L53.6,85.6L54.4,85L55.7,84.2L57.1,83.5L58.5,83.5L59.9,84.2L60.8,84.9L61.2,86.6L61.9,87.7L62.7,88.4L63.7,88.8L65,88.7L70.2,86.7L72,86.3L76.2,86L79.1,85.3L81.7,84.5L82,83.1L83,80.9L86,78.1L86.9,76.8L87.8,74.4L88.7,72.2L89.6,71.3L94.4,68.8L99,66.6L99.8,65.6L102.8,61L104.5,57.9L105,56.9L106,54.1L107,51.4L108.5,50.8L111.7,49.8L114.2,48.8L115.5,47.6L116.3,46.6L116.2,45.6L115.4,44.4L115.6,43.7L115.7,43L117.5,41.6L121.1,37.4L123.1,35.3L123.8,35.3L125.9,34.2L128.1,33L127.9,32.4L127.6,31.6L126.5,31.3L126.1,30.4L126.4,29.2L127.4,25.7L127.2,24.7L126,21.6L126.2,20.7L126.7,19.8L128.1,18.6L129.8,17.6L135.4,15.3L136.5,15L138.4,14.4L139.7,13.2L139.8,12.1L139.3,11.4L138.1,10.5L136,9.7L134,9L130.7,9.1L128.9,8.5L128.5,8.1L128.2,6.6L128.5,4.1L128.1,3.8L127.3,4.1L125.5,3.8L123.3,3.9L122.6,3.2L123,2.3L122.9,1.2L122.5,0.1L122.2,-0.1L121.2,-0.4L119.5,-1.3L118.7,-2L203.4,-2ZM451.1,439L450,440.3L448.1,436.1L447.1,435.9L447.1,433.9L447.6,433L449.9,432.2L450.5,432.7L451.7,436.6ZM448.4,430.2L446.8,431.7L446.1,430.8L446.4,430.1L447.1,429.7L447.7,429.3ZM438.5,415.2L439,415.8L438.1,415.7L437.2,414.8L437.4,413.8L437.8,413.5ZM443.6,421.4L442.3,421.4L441.9,420.7L441.3,420L441.7,419.2L442.4,419.1L443.4,420.2L443.6,421ZM445.2,418.4L444.4,419L444.1,418.9L444.1,418.5L444,418.1L443.9,417.5L443.8,416.5L444.4,415.6L445,415.8L444.7,416.7ZM432.6,400.3L431.8,400.4L431.4,399.8L431.3,399.1L431.7,398.7L432.1,398.5L432.5,398.5L433,399.7ZM427.8,376.5L427.3,377.1L425.5,376.6L425.7,374.9L425.3,373.2L425.6,372.5L426.9,371.3L427.9,370.8L428.7,372.4L429,374ZM431,362.6L430.2,363L429.3,362.5L430,361.9L430.1,360.5L430.9,361.3L430.9,362.1ZM431.5,360L431.1,360.4L430.5,360L429,357L428.7,355.1L428.3,354.4L428.8,353.4L429.6,353.1L429.9,352L430.1,350.4L430.7,349L431,348.6L432.2,348.6L432.6,348.5L432.4,347.2L431.7,346.6L431.4,346.3L431.4,343.2L431.6,341.9L432.1,341L431.7,339.2L432,338.5L432.9,337.5L433.3,335.4L433,334.8L433.8,331.6L433.7,329.5L434.9,327.3L436.6,326.4L437.2,326.3L437.2,328.1L437.4,328.8L436.4,329.8L437.4,331.3L437.2,331.8L436.9,332.9L436.2,334L435.3,334.4L434.6,335.9L434.2,336.4L435.6,338L436,343.2L435,344.7L433.9,345L434.1,348.4L433.9,349.2L432.8,350.9L432.5,351.7L431.9,352.4L432.2,353.3L432.7,353.6L432.7,354.4L432.2,356.2L432.2,358.3ZM436.4,351.6L437.2,353.9L435.9,352.9L435.4,352.2L436,351.7ZM431.4,337.8L430.8,338.8L430.8,336.5L431,336.2L431.3,336.1L431.6,336.4ZM97,365.6L96.8,365.7L96.8,365.5L97,365L97.1,364.6L97.2,364.7L97.2,365L97.1,365.4ZM101.8,414.8L101.5,415L101.3,415.1L101.1,415.1L101.1,414.9L101.1,414.7L101.3,414.9L101.6,414.8L101.9,414.2L102,414.1L102,414.1L102,414.4Z"},{"n":"China","d":"M522,149.5L520.3,149.9L517.3,151.2L515.9,152.1L514.7,152.7L513.8,152.9L512.7,152.5L512.8,151.2L514.8,148.8L515.1,147.1L514.5,145.7L514.4,144.6L513.7,143.9L512.7,143.5L512.1,142.7L512.1,140.4L513,138L514.5,137.2L515.4,136.8L515.6,136.4L515.1,134.7L515.2,133.6L516.1,131.5L517,130L518.6,130.2L519.4,129.8L520.2,129.3L521.1,128.3L521.7,127.2L522,126L522,149.5ZM522,83.2L522,83L521.7,81.5L521.1,80.7L520.4,80.3L518.9,78.6L518.1,77.9L517.7,77.8L516.9,77.9L516.1,77.9L515.4,77L514.9,76L514.3,75.5L513.3,75.2L512.2,75.3L511.6,76.2L511.2,76.7L510.5,77.9L509.2,79.6L508.6,80.2L508.1,79.9L505.7,78.2L504.5,77.7L502.9,78.2L500.4,77.8L499.4,77.7L497.4,76.3L496.5,76.1L493.6,77L493,77.7L492.6,77.7L491.8,77.4L491.2,77L491.1,76.7L492,76L492,75.5L492,75.1L493.1,73.7L496.2,71L495.7,69.9L494.4,67.8L494.3,66.7L493.8,66.2L492.3,66.7L489.2,68.6L488.8,68.4L488.8,67.7L488.5,65.7L489.5,65.1L491,64.4L492.1,63.6L492.4,62.9L492.1,62.7L490.4,63L489.7,62.5L488.6,60.7L487.8,60L487.1,59.6L484.5,60.5L481.6,61.8L478.3,63.6L478.4,64.6L477.9,64.8L477.3,65.4L476.7,66.2L476.2,66.5L475.6,66.5L474.4,66.3L472.1,65.3L469.7,64.6L469.1,64.7L465.8,64.1L465.7,63.7L465.2,62.9L464.2,62.1L463.3,61.8L460.7,63.5L457.8,64.7L456.1,66.1L454.8,67.5L453.2,67.8L453.1,68.7L452.5,69.4L451.3,70.4L448.9,71.6L447.3,72.3L442.2,72.9L440.4,73.3L439.6,74L438.8,75.6L438.1,77.1L436.7,78.4L434.2,80L431.1,81.4L430.3,82.3L430.2,82.8L430.5,83L430.9,83.5L430.9,84.1L430.5,84.7L428.5,85.9L427.4,86.5L426.3,86.8L425.1,86.9L423.9,86.7L423.5,86.5L423.1,86.8L422,87L421.1,87.1L419,88.4L417.9,88.4L416.4,88.1L414.5,87.9L413.2,87.9L413.1,87.2L413.3,85.2L412.7,84.7L410.9,84.2L408.7,83.5L407.7,82.8L407.2,82.6L406.4,82.7L405.1,83.4L403.9,84.3L402.9,84.4L402,83.9L401,83.4L397.8,82.7L396.4,82.6L393.8,82.7L391.7,82.5L391.4,82.3L391.4,81.9L391.7,81L391.9,80.2L391.6,79.8L389.5,79.2L387.5,78.8L385.5,78.6L384.1,78.9L382.7,79.6L381.6,80.7L380,81.2L378.1,82.1L377.1,82.9L375.6,84.6L373.6,86.7L371.7,88.7L370.8,90.7L369.5,92L368.2,92.9L367.2,95.3L366.2,94.5L365.1,93.4L364.8,91.9L366.2,87.8L366.5,86.1L366.2,85.4L365.7,83.7L365,83.2L362.7,82.3L361.9,82.3L361.2,82.9L360.4,83.3L359.4,83.7L356.9,84.4L354.6,84.7L354.1,85L353.9,85.5L354.1,86L352.6,85.8L351.1,85.7L349.9,85.8L347,86.9L345.9,87L344.8,86.9L343.3,86.8L340.4,86.9L337.8,86.6L335.9,85.1L334.4,84.4L332.8,83.9L331.3,83.5L330.8,82.7L330.3,82.3L329,82.1L328,82.4L327.4,84.5L326.9,84.9L325.6,85.1L324.2,84.6L322.4,83.5L321.7,82.3L321,81.9L320,82.5L320,83.9L319.8,85L318.6,85.4L317.9,85.1L317.4,84L316,81.6L314.7,80.2L313.3,79.2L308.8,79.2L305.5,79L304,78.6L303.4,77.6L304,75.7L304.6,74.3L304.6,73.9L304,73.8L303.1,73.6L299.5,74.6L298.5,74.5L297.9,74.2L297.1,73.9L296.5,73.4L296.1,72.8L293,71.3L292.1,70.4L290.4,69.3L289,68.6L288.1,66.5L287.3,64.5L286.9,63.4L285.5,62.8L284.1,62.4L281.6,63.3L279.6,63.9L278.2,64L276.1,62L274.3,59.7L272.3,57.8L271,56.8L268.6,56.7L265.9,55.6L262.4,53.2L259.8,51.3L255.3,49.2L254.3,48.4L253.9,47.7L253.3,46.2L252.3,44.8L249.2,44.3L245.6,43.8L241.8,44.7L239.1,48.8L237.8,49.6L236.7,49.7L235.8,48.7L235,47.6L234.6,46.4L232.7,45.5L230.6,44.3L229.5,43.4L228.3,42.8L227.2,42.5L224.9,41.8L222.4,40.9L221.3,40.8L221.2,40.2L221.5,38.8L221.3,37.6L220.6,37.1L219.4,37.2L216.8,35.4L216.7,35.4L216.6,35.3L215.9,34.8L214.6,34.1L212.4,34.1L210.8,34.4L209.6,33.7L207.8,32.5L207.5,32.2L207,31.8L205.2,29.5L203.1,26.8L202,26.4L201.5,26.6L200.8,28L200.4,27.9L199.6,28L198.7,28.5L197.8,28.6L197.2,28.5L197,28.1L197.3,26.2L196.7,25.6L197.2,24.3L198,23.2L197.1,22.3L196.2,21.1L196.1,20L196.6,18.7L196.8,17.5L196.7,17.1L195.9,16.4L192.9,13.2L192.7,12.8L192.1,11.7L191.9,10.1L191.5,8.9L191,8.1L191.1,7.6L191.5,7.4L193.3,7.2L195.1,7.1L196.3,6.8L196.9,7.4L197.1,8.4L197.4,8.9L198.6,9.9L199.9,10.8L201.2,10.7L202.4,10.3L203.4,8.8L204.1,8.4L205,8.4L205,8.3L204.9,7.3L205.2,5L205.1,4L204.7,3.2L204.8,2.3L204.7,0.9L203.7,0L203.1,-0.4L203,-0.9L203.4,-1.8L203.4,-2L522,-2Z"},{"n":"Myanmar","d":"M522,222.1L521.8,222.1L520.8,221.9L520.3,222.3L519.9,223.9L518.6,224.9L517,227.1L516.5,230.4L516.7,232.7L515.2,234.9L515.1,236L515.9,241.2L515.7,241.7L515.4,242L514.5,242.2L512.9,242.7L511.9,243.3L511.3,243.3L509.9,242.9L509.5,242.9L509.6,243.3L510.8,245.6L512,246.6L513.3,246.5L513.8,246.7L513.7,247.3L514.2,248.7L515.3,251L515.6,252.7L515,254.4L515.1,255L515.4,255.4L516.5,257L518.8,259.5L521.1,262.1L522,263.3L522,323.8L522,323.8L521.8,323.5L521.7,320.4L521.2,318.9L521.7,316L520,313.1L519.6,311L518.5,307.8L518.8,307L520.3,307.8L518.9,305.9L517.8,306.3L516.8,304.3L516.7,298.8L515.7,296.8L516.2,294.7L515.1,287.2L513,284.8L513.5,282.8L514,280.9L513.9,277.5L514.4,276.4L515.4,275.6L514.4,275.9L513.6,276.1L511.7,276.3L509.5,276.4L508.8,273.9L507.7,272.7L506.7,270.2L506.2,267.3L506.6,266.8L504.9,265.6L504.5,264.9L502.7,263.1L500.7,261.7L501.2,262.7L501.7,263.3L500.7,265L501.7,267.9L500.8,269.7L500,272.1L499.3,273.3L496.9,275.7L495,276.5L493.7,276.7L492.6,276.4L491.2,275.2L490.9,274.1L490.6,272.3L490.1,272.1L489.6,272.3L490.4,274.6L490.4,275.6L491.9,277.7L491.3,278.3L488.7,279.4L487.8,279.2L487.2,279.5L487,280.4L486.6,280.9L482.5,282.3L481.6,283.9L481.1,285.5L479,287.9L476.2,289.8L475.5,289.7L474.7,289.2L474.9,287.2L475.8,285.4L475.5,283.5L475.3,284.6L473.5,287.2L472.6,288.1L471,287.8L468.7,288.2L467.9,285.5L467.9,284.5L467.7,283.7L468,282.8L467.9,282.1L467.3,283.4L467.1,284.6L466.3,285.6L464,286.8L463.9,285.3L463.8,284.1L464.3,282.9L464.2,281.1L465,278.5L464.9,277.6L464.7,276.6L464.3,278L464.1,279.5L463.6,280L462.8,280.3L461.2,282.1L460.3,283.6L457.9,285L456.7,284.9L456.5,283L457.5,276.5L458.4,275.6L458.9,274.4L459.6,270.6L460.5,269.2L460.9,266.1L461.2,265.6L462.4,263.2L462.8,258.8L462.3,256.7L461.2,254.6L460.1,248.2L457.4,243.1L457.1,241.4L455.8,239.3L457,239.2L454.5,237.4L454.1,236.6L453.5,232.4L453.7,230L453.3,230.3L452.9,231.8L451.9,232.4L452.3,234.9L452.3,235.5L451.7,236.5L449.6,235.5L448,234.4L446.2,231.7L444.4,228.6L445,228.2L445.8,228.1L448.4,230.4L450,230.8L451,230.3L452.3,229.3L452.9,227.5L452.2,226.8L451,226.4L450.2,225.9L449,224.6L448.9,224L448.5,223.1L447.3,222.6L446.4,221.8L447.2,220.5L448,219.5L445.9,219.6L443.5,217.9L443,217.4L442.2,217.1L440.3,216.9L438.8,217.4L439.5,219.8L439.4,220.6L438.3,220.4L436.2,216.8L436.8,215.9L437.7,215L437.3,214.9L436.4,215L437.2,211.7L436.7,211.3L436.5,212.3L436,213.2L434.2,215.5L433.3,215.1L432.7,214.5L433.5,213.3L434,213L434.3,212.4L433.6,211.1L432.5,210.2L431.7,208.6L431.3,208.6L431.6,210.4L431.5,213.1L429.6,210.2L425.7,206L424.8,204.8L424.6,203.6L424.1,202.4L423.8,201.2L423.8,200.3L422.9,199.4L422.6,197.9L422.4,196.4L422.9,195.3L424,194.1L424.9,193.9L425.6,194.4L427.3,195.2L428.4,195.9L428.9,196.9L429.4,196.8L429.9,196.1L429.8,195.4L429.3,193.4L429.1,191.1L429.1,185.5L429,184.9L429.9,184.3L430.3,183.7L430.7,182.8L430.9,182.3L431.4,182.3L432.3,182.8L433.7,184.4L434.6,184.7L435.6,184.4L436.5,182.1L436.9,181.4L437.3,181L438.1,181.1L438.7,180.7L438.9,179.6L438.9,178.5L437.9,175.3L437.6,173.9L437.4,172.5L438,171L438.9,169.3L438.7,167.8L438.9,167.2L439.5,167.1L440.4,167.5L441.3,167.2L442,166.3L442.3,165.5L442.7,162L443,158.9L443.1,156.3L442.4,154.8L441.3,150.6L441.6,149.9L442.1,149.7L443.7,151.2L444.4,151.4L445.6,151.2L446.7,150.9L447.6,150.9L448.8,151.4L450.5,151.9L453.1,152.6L454.2,153.1L455.1,153L455.8,151.4L456.6,149.1L457.8,145.6L459.2,143L459.6,142.3L461.2,140.3L462.7,138.1L464.1,135.3L464.8,133.4L464.7,132.5L464.2,131.9L463.2,131.4L462.4,131L462.2,130.6L462.2,130.1L462.6,128.8L463.3,127.3L464.1,126.5L466.1,125.5L467.4,124.2L468.8,122.4L469.5,121.3L469.9,118.9L470.3,118.4L471.2,117.6L471.9,116.7L471.8,116.2L471.5,115.9L470.8,114.2L470.5,111.6L470.7,109.5L471.2,108.6L471.8,107.4L473.1,106.7L474.8,106.1L477.5,104.7L482,101.5L483.7,100.4L484.9,99.9L486,98.5L487.5,97L489.7,96.3L491,96L497.6,95L498.7,95.1L499.9,95.7L501.2,97.7L502.5,98.4L503.8,98.9L504.9,98.7L504.9,97.9L501.6,93.3L501.3,92L501.1,90.8L501.6,89.9L502.6,88.9L504,87.9L505.9,86.6L507,85.7L508.4,85.4L508.9,84.9L509,84.2L508.9,83.4L508.3,82.4L508.4,81.3L508.6,80.2L509.2,79.6L510.5,77.9L511.2,76.7L511.6,76.2L512.2,75.3L513.3,75.2L514.3,75.5L514.9,76L515.4,77L516.1,77.9L516.9,77.9L517.7,77.8L518.1,77.9L518.9,78.6L520.4,80.3L521.1,80.7L521.7,81.5L522,83L522,83.2L522,126L522,126L521.7,127.2L521.1,128.3L520.2,129.3L519.4,129.8L518.6,130.2L517,130L516.1,131.5L515.2,133.6L515.1,134.7L515.6,136.4L515.4,136.8L514.5,137.2L513,138L512.1,140.4L512.1,142.7L512.7,143.5L513.7,143.9L514.4,144.6L514.5,145.7L515.1,147.1L514.8,148.8L512.8,151.2L512.7,152.5L513.8,152.9L514.7,152.7L515.9,152.1L517.3,151.2L520.3,149.9L522,149.5L522,222.1ZM522,370.8L521.4,370.9L522,370.1L522,370.8ZM522,387.9L522,387.8L522,387.7L522,387.9ZM522,349.8L521.8,349.8L521.2,349.5L520.6,348.4L520.9,347.6L521.2,347.4L521.8,347.4L522,347.6L522,348.4L522,348.4L522,348.5L522,348.8L522,349.8ZM460.9,286.1L459.8,287.7L459.4,285.3L461.2,283.9L462.1,282.6L463,281.7L463.3,282.8L462.4,284.8ZM512.8,280.9L512.2,281.1L511.3,280L511.1,277.4L511.9,276.8L512.3,276.7L513,277L513.1,277.4L513.3,277.9L513.1,278.5ZM447.7,240.1L447.4,240.3L445.7,238.9L444.3,237.1L446.5,236.7L448.6,237.1L448.7,238.1L448.2,239.6ZM444.4,219.9L444.7,222.2L443.6,221.3L443.2,220.1L443,218.9ZM448.1,225.5L450,226.9L450.8,226.8L452,227.7L452,228L451.8,228.7L451.3,229.3L449.8,229.8L448.8,229.4L448.4,227.9L447.3,227.1L446.9,226.5L447.7,225.7ZM521.2,357.4L521.4,358.3L520.3,357.4L520.2,354.6L521,356.3L521.4,356.7ZM521.1,345.7L521,346.3L520,347.6L519.2,346.8L518.9,346.5L519.9,345.6L520.8,345.8L521,345.6ZM466.4,288.2L466,288.6L465.4,288.3L465.2,288.1L466.8,286.3L467,287ZM436.3,219.3L436.5,220.9L435.7,220.3L434.6,218.1L434.7,216.6L435.4,217.3Z"},{"n":"Bhutan","d":"M413.2,87.9L413.1,88.3L412.6,89.3L412.3,90.4L412.5,91.3L413.6,92.4L415,93.2L416.8,93.3L418.5,92.9L419.2,93.1L420.1,94.5L420.8,95.8L419.9,97.1L419.4,98.2L419.2,99L419.3,99.3L419.9,100L420.5,101.1L420.6,102.1L420.2,102.7L419.3,103.1L418.4,103L417.7,103L416.7,103.1L415.2,103.5L413.9,104L411.3,103.9L410.2,102.9L409.8,102.9L407.4,104.2L404.8,104L400.2,104.4L398.2,104.5L396.2,104.3L395.2,104.1L393.3,103.1L391.6,102.5L389.9,103.1L389.2,103.2L387.8,104.8L384.8,105.3L381.9,105.6L381,105.4L379.3,105.4L379.2,105L379.3,104.6L378.8,104.4L378.2,104.1L377,104L375.5,103.5L374.6,103.2L371.5,103.7L369.7,102.9L367.7,101.8L366.6,101.3L366.3,99.6L365.9,99L365.1,98.4L364.7,97.7L365,97L367.1,95.7L367.2,95.3L368.2,92.9L369.5,92L370.8,90.7L371.7,88.7L373.6,86.7L375.6,84.6L377.1,82.9L378.1,82.1L380,81.2L381.6,80.7L382.7,79.6L384.1,78.9L385.5,78.6L387.5,78.8L389.5,79.2L391.6,79.8L391.9,80.2L391.7,81L391.4,81.9L391.4,82.3L391.7,82.5L393.8,82.7L396.4,82.6L397.8,82.7L401,83.4L402,83.9L402.9,84.4L403.9,84.3L405.1,83.4L406.4,82.7L407.2,82.6L407.7,82.8L408.7,83.5L410.9,84.2L412.7,84.7L413.3,85.2L413.1,87.2Z"},{"n":"Bangladesh","d":"M369.9,183L370,181.4L369.8,179.9L368.6,175.9L367.7,173.9L367.8,173.3L367.7,173L367.4,170.4L366.8,168.8L366.5,167.1L367.9,164.6L367.3,164.2L365.8,163.9L364.4,163.5L364.1,162.8L364.7,160.4L363.9,159.5L362.9,158.5L362.6,158.1L362.2,157.7L361.8,156.4L362.7,153.9L364,150.9L364.2,149.8L364.5,147.8L364.5,147.1L364.4,146.4L363,145.5L360.6,145.2L358.9,144.4L357.9,143.4L357,142.9L356,143.2L354.7,142.8L353.6,141.8L352.6,140.4L352.8,139.8L353,139L354.8,135.6L355.4,135.5L356.9,136.2L357.5,136.2L358.5,134.8L359.9,131L361.9,131L363.6,131.2L364.8,131.4L366,131.2L367.2,130.9L367.9,130.5L368.2,129.8L368.1,129.3L366.6,128.6L366,128.1L365.6,126.6L365.1,126L362.2,125.9L360.7,125.2L359.8,124.6L358.4,122.5L356.5,121L354.8,120.6L354,120.1L353.7,119.3L353.9,118.2L354.5,117.1L354.8,116L356.2,114.4L357.8,113.1L358.6,112.2L359.6,111.2L359.8,110.7L359.6,110.1L358.7,109.5L358.1,109.3L358.1,109L358.4,107.9L359.3,107.8L361,108.7L362.7,110.2L363.7,111.5L363.7,112.5L364.4,112.7L365,112.7L366.2,113.2L367.3,113L368,113.3L368.5,113.2L368.7,112.6L368.2,111.8L367.7,111.1L368.2,110.5L368.8,110.4L369.4,110.5L370.2,111.1L370.8,112.3L370.9,114L372.1,115.6L373.9,116.8L375.2,117.3L376.9,117.7L378.2,117.3L379,116.2L378.7,115.2L378.8,114.3L379.4,113.8L380.3,113.8L381,114.6L382.8,118.4L382.5,120.1L382.9,124.8L382.4,127.9L382.5,128.6L382.7,129.1L383,129.3L383.6,129.3L385.9,129.9L387.8,130.5L390,131.1L393.2,131.6L395.1,131.4L396.1,131.4L398.1,131.5L403.2,131.3L407.5,131.2L409.2,131.6L410.6,131.8L415.4,131.5L420.2,131.4L422.8,132.3L425.6,133.9L427.2,135.1L427.5,135.8L427.3,136.4L426.8,136.7L425.8,136.7L423.6,136L423.2,136.2L423.2,137.8L423.2,138L422.7,139.5L421.3,142.7L421.1,144.1L420.8,144.5L420.5,144.7L419.4,144.8L418.5,145L418.2,145.5L417.7,146.6L417.3,147.7L416.8,148L415.6,147.4L414.8,147.5L413.8,147.8L412.8,148.4L412.2,149.2L411.4,149.4L409.2,149.3L408.7,149.4L408.4,150L408.2,150.7L406.4,152.3L405.8,154.9L405.3,156.7L405.4,158L406.9,161.5L407.9,166L408.3,166.4L408.6,166.6L408.7,166.5L408.7,165.5L408.8,164.4L409.3,164.1L409.9,164.4L410.5,165.4L411.2,167.2L411.9,167.9L413,168.1L414.2,167.7L415.2,166.9L415.6,165.9L415.3,164.2L415.3,162.9L415.8,161.7L418,159.8L418.3,159.3L418.2,157.7L418.2,156.2L419,156.1L420.1,156.4L421.5,155.6L421.9,155.6L422.5,156.4L423.5,156.3L424.2,159.5L425,162.3L425,163.7L425.1,166.6L425.4,168.9L425.9,169.5L426.6,170.7L427.2,172.2L427.6,173L427.9,175.7L428.3,177.6L428.8,183.7L429,184.9L429.1,185.5L429.1,191.1L429.3,193.4L429.8,195.4L429.9,196.1L429.4,196.8L428.9,196.9L428.4,195.9L427.3,195.2L425.6,194.4L424.9,193.9L424,194.1L422.9,195.3L422.4,196.4L422.6,197.9L422.9,199.4L423.8,200.3L423.8,201.2L424.1,202.4L424.6,203.6L424.8,204.8L424.5,204.8L423.5,203.3L422.6,201.6L420.3,198.4L419.5,192.6L419.5,189.8L417.9,186.5L416.8,181.9L416.4,180.7L417,179.2L417.1,178.6L416.8,178.8L415.9,179.5L414.9,177.7L414.2,176.1L411.5,172.6L410.7,171.1L410.6,169.7L409.5,171.1L407.8,172.2L406.2,173.8L405.1,174.2L401.7,174.5L399.7,172.4L396.8,167.3L396.4,166.2L396.8,163.2L396.1,160.3L396.1,158.8L395.9,157.8L395.5,158.1L395.2,158.7L395.3,159.8L395.2,160.7L392.7,160.5L390.3,160.1L392.4,161.6L394.5,161.9L395.7,163.3L395.9,164.3L395.8,165.5L394.7,166.3L393.6,166.8L393.8,168L395.1,169.3L393.5,169.7L393.2,170.6L393.1,171.9L393.9,173L394.2,173.9L394,174.6L394.7,175.5L395.8,177.2L396.1,178.4L395.7,180.2L395.1,180.9L394.1,181.5L391.8,183.7L390.6,186.2L389.7,187.4L388.4,187.6L388,187.1L387,186.4L387,185.2L387.3,184.2L389.3,181.9L388.2,182.2L386.9,182.9L385.1,184.1L384.4,182.6L384,181.1L384,179.3L385.5,176.7L383.8,178L383.3,179.7L383.6,181.6L383.3,183L382.7,184.8L381.7,185.9L380.2,186.6L379.6,187.6L378.5,188.4L378.5,186.9L378.2,184.8L377.2,179.9L376.9,180.9L377.5,184L377.5,186L376.6,187.5L375,189.2L373.7,189.4L373,189.2L371.8,188.1L370.6,186.7L370.4,184.3ZM405.1,181.6L403.3,182.8L403.9,175.8L405.2,178.4L405.6,179.8ZM411.9,178.1L411.2,178.6L410.4,178.2L409.5,176.5L409.9,174.5L410.2,174.2L410.7,174.8L411.3,176.3L411.8,177.4ZM398.8,183L395.9,183.6L394.4,183.4L397.2,179L397.1,177L396.7,175.4L395.3,174.2L395.2,173.2L394.5,172L394.2,170.5L395.8,170L397.1,170.9L397.3,171.3L397.5,172.6L398.2,173.8L400.3,176.4L400.3,178L399.7,181.8ZM417.3,187.3L416.6,188.7L416.3,187.7L416.6,186.5L416.8,185.8L417,185.8L417.4,186.5ZM418.5,192.8L417.5,192.9L417,192.4L417.3,191.7L417,189.4L417.8,189.2L418.2,189.2L418.5,189.8L418.7,191.1ZM396.6,168.4L396.8,169.1L395.9,168.7L395.2,168.2L394.8,167.5L395.5,167.1Z"},{"n":"Afghanistan","d":"M49.2,-2L49,-1.9L45.3,-1.6L43.1,-1.1L41.9,-0.3L41.2,2.8L40.3,4L40.4,5.3L39.6,6.9L38.4,7.9L37.6,9.5L37.8,12.6L38.3,17.8L36.7,19.5L34.9,21.2L33.1,22.4L31.4,22.9L29.9,22.7L28.7,21.7L28.1,20.8L26.8,20.1L25.5,20.2L24.2,20.9L22.1,20.7L20.4,20L19.5,20.1L18.9,20.8L17.1,22.2L12.4,24.3L10.5,24.5L9.7,25L10,25.9L10.8,26.7L12.3,27.2L12.4,27.8L11.1,28.3L10,28.9L7.6,29.6L4.8,29.9L2,29.5L0.5,28.5L-1.3,28.4L-2,28.7L-2,-2Z"}]};
+const pr=(lat,lon)=>[(lon-67)/31*520,(33-lat)/28*470];
+const TC={International:'#F4F0E6',Conference:'#B17C48',Award:'#d9b26a'};
+let mtype='All';
+$('#mt').innerHTML=['All','International','Conference','Award'].map(t=>`<button class="chip" data-mt="${t}" aria-pressed="${t==='All'}">${t}</button>`).join('');
+$('#legend').innerHTML=`<span><i style="background:#7fa287"></i>Home station</span>`+Object.entries(TC).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('');
+function renderMap(){const S=SITES.filter(s=>mtype==='All'||s.ty===mtype),h=pr(HOME.lat,HOME.lon);
+ const land=GEO.asia.map(c=>`<path class="land" d="${c.d}"/>`).join('');
+ let grid='';for(let lo=70;lo<=95;lo+=5){const x=pr(0,lo)[0];grid+=`<line x1="${x}" y1="0" x2="${x}" y2="470" stroke="#ffffff10"/>`}for(let la=10;la<=30;la+=5){const y=pr(la,0)[1];grid+=`<line x1="0" y1="${y}" x2="520" y2="${y}" stroke="#ffffff10"/>`}
+ const arcs=S.map((s,i)=>{const[x,y]=pr(s.lat,s.lon),mx=(h[0]+x)/2,my=(h[1]+y)/2-Math.hypot(x-h[0],y-h[1])*.25,l=Math.round(Math.hypot(x-h[0],y-h[1])*1.3+10);return`<path class="arc" style="--l:${l};--d:${(i*.06).toFixed(2)}s" d="M${h[0].toFixed(1)} ${h[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`}).join('');
+ const pins=S.map(s=>{const[x,y]=pr(s.lat,s.lon),i=SITES.indexOf(s),big=s.ty!=='Conference';return`<g class="pin" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.n)}">${big?`<circle class="pu" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="transparent"/><circle class="core" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?5:3.6}" fill="${TC[s.ty]}"/>${s.ty==='International'?`<text class="mlab" x="${(x+10).toFixed(1)}" y="${(y+4).toFixed(1)}">Colombo, 2017</text>`:''}</g>`}).join('');
+ $('#map').innerHTML=`<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".33" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="mk"><rect width="520" height="470" fill="url(#fade)"/></mask></defs>${grid}<g mask="url(#mk)">${land}</g>${arcs}<g><circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="7" fill="#7fa287" stroke="#F4F0E6" stroke-width="2"/><text class="mlab" x="${(h[0]+11).toFixed(1)}" y="${(h[1]+4).toFixed(1)}">Pandirimamidi</text></g>${pins}`}
+function showPin(g){const s=SITES[+g.dataset.i];const fake={dataset:{k:'_pin'}};HOT._pin={m:`${s.y} · ${s.ty}`,t:s.n,d:s.d,l:[]};g.dataset.k='_pin';openDos(g)}
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g){e.stopPropagation();showPin(g)}});
+$('#map').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPin(g)}});
+$('#mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mtype=b.dataset.mt;$$('#mt .chip').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));renderMap()});
+renderMap();
+$('#gl').innerHTML=[
+['International · 2017','Colombo, Sri Lanka','Lecture on palmyrah cultivation, utilisation and value addition in India, at the International Symposium to Enhance Foreign Collaboration in Upgrading the Palmyrah Industry, 25–27 August 2017, organised by the Palmyrah Development Board, Jaffna.'],
+['International · online · 2021','ByPalma 2021','Paper on palmyrah palm products and byproducts in India at the 2nd International Conference on Byproducts of Palms and their Applications.'],
+['Training · 2017','90 trainees from two states','Three four-day residential programmes on cultivation, utilisation and value addition of palmyrah under RKVY, for participants from Andhra Pradesh and Telangana.'],
+['Collaboration','Co-authors across institutions','Papers with colleagues at IIT Kharagpur, ICAR-CPCRI Kasaragod, Acharya N. G. Ranga Agricultural University and Dr. YSR Horticultural University.']].map(([m,t,d])=>`<article><span class="mono">${m}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+/* ================= awards ================= */
+$('#aw').innerHTML=AWARDS.map((a,i)=>`<article style="--r:${(i%2?1:-1)*(.6+i%3*.5)}deg"><span class="mono">${esc(a.y)}</span><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p></article>`).join('');
+
+/* ================= network orbit ================= */
+const RAD=[90,170,250],SPD=[.00016,-.0001,.00006],C0=290;
+const KC={Fellowship:'#183D32',Membership:'#496B52','Training body':'#B17C48',Committee:'#8a9a6b'};
+const nodes=NET.map(n=>{const same=NET.filter(x=>x.r===n.r);return{...n,a:same.indexOf(n)/same.length*6.283+n.r*.7}});
+$('#orbit').innerHTML=RAD.map(r=>`<circle class="rg" cx="${C0}" cy="${C0}" r="${r}"/>`).join('')+nodes.map((n,i)=>`<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(n.n)}"><line stroke="${KC[n.k]}" stroke-width=".6" opacity=".35" x1="${C0}" y1="${C0}"/><circle r="${12-n.r*2}" fill="${KC[n.k]}"/><text text-anchor="middle"></text></g>`).join('')+`<circle cx="${C0}" cy="${C0}" r="44" fill="#183D32"/><text x="${C0}" y="${C0+6}" text-anchor="middle" fill="#F4F0E6" font-family="Cormorant Garamond,serif" font-size="19" font-weight="600">Dr. Vengaiah</text>`;
+const ndEls=$$('.nd');let orbPause=false;
+const short=n=>n.length>18?n.split(/[ ,(]/).filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,6):n;
+function placeOrbit(dt){nodes.forEach((n,i)=>{n.a+=SPD[n.r]*dt;const x=C0+Math.cos(n.a)*RAD[n.r],y=C0+Math.sin(n.a)*RAD[n.r],g=ndEls[i];g.querySelector('line').setAttribute('x2',x.toFixed(1));g.querySelector('line').setAttribute('y2',y.toFixed(1));const c=g.querySelector('circle');c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));const t=g.querySelector('text');t.setAttribute('x',x.toFixed(1));t.setAttribute('y',(y+(12-n.r*2)+12).toFixed(1));t.textContent=short(n.n)})}
+placeOrbit(0);
+function showNode(i){const n=nodes[i];$('#ndet').innerHTML=`<span class="mono" style="color:var(--cu)">${esc(n.k)}</span><h3>${esc(n.n)}</h3><p>${esc(n.d)}</p>`;ndEls.forEach((g,j)=>{const c=g.querySelector('circle');c.setAttribute('stroke',j===i?'#B17C48':'none');c.setAttribute('stroke-width','4')})}
+$('#orbit').addEventListener('pointerover',e=>{const g=e.target.closest('.nd');orbPause=!!g;if(g)showNode(+g.dataset.i)});
+$('#orbit').addEventListener('pointerleave',()=>orbPause=false);
+$('#orbit').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g){orbPause=true;showNode(+g.dataset.i)}});
+$('#orbit').addEventListener('focusin',e=>{const g=e.target.closest('.nd');if(g){orbPause=true;showNode(+g.dataset.i)}});
+showNode(0);
+$('#nl').innerHTML=NET.map(n=>`<li><span class="mono">${esc(n.k)}</span><br>${esc(n.n)}</li>`).join('');
+
+/* ================= copy, tilt, reveal ================= */
+$('#copy').onclick=()=>{navigator.clipboard?.writeText('ven.aphu@gmail.com').then(()=>$('#copyt').textContent='Copied',()=>$('#copyt').textContent='Copy blocked: select the address');setTimeout(()=>$('#copyt').textContent='Copy email',2000)};
+if(!RM)document.addEventListener('pointermove',e=>{const c=e.target.closest('.tilt');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')});
+document.addEventListener('pointerout',e=>{const c=e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+const ioH=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#hist button').forEach(b=>b.style.height=b.dataset.h+'%')}));ioH.observe($('#hist'));
+const tl=$('#tl');
+addEventListener('scroll',()=>{const r=tl.getBoundingClientRect();$('#tfill').style.setProperty('--h',Math.min(100,Math.max(0,(innerHeight*.6-r.top)/r.height*100))+'%')},{passive:true});
+
+/* parallax on stage photos */
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+/* ================= main loop ================= */
+let last=performance.now(),heroOn=true;
+const ioHero=new IntersectionObserver(es=>{heroOn=es[0].isIntersecting});ioHero.observe($('#ch0 .stage'));
+function loop(t){const dt=Math.min(50,t-last);last=t;
+ if(playing){const e=t-t0;segs[cur].style.setProperty('--p',Math.min(100,e/DUR*100)+'%');if(e>=DUR){if(cur<scenes.length-1)go(cur+1);else{elapsed=DUR;pause()}}}
+ if(heroOn&&P.length){const W=cv.clientWidth,H=cv.clientHeight;cx.clearRect(0,0,W,H);cx.fillStyle='#f3d6a8';for(const p of P){p.x+=p.vx+mx*.5;p.y+=p.vy;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}if(p.x>W+4)p.x=-4;if(p.x<-4)p.x=W+4;cx.globalAlpha=p.a;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
+ if(!orbPause)placeOrbit(dt);
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
